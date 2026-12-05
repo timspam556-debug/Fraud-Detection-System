@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<rect width="1200" height="600" rx="16" fill="#101827"/>
+<g font-family="Arial,sans-serif" fill="#e5edf8">
+<text x="32" y="34" font-size="15" fill="#89e0d0" font-weight="bold">EXPERIMENT DASHBOARD / AGGREGATE PREVIEW</text>
+<text x="32" y="78" font-size="36" fill="#e5edf8" font-weight="bold">Transaction risk scoring</text>
+<text x="32" y="106" font-size="18" fill="#aabbd0" font-weight="normal">CatBoost · chronological holdout · 56,962 rows · 75 fraud labels</text>
+<rect x="32" y="130" width="272" height="106" rx="10" fill="#1b283c"/>
+<text x="50" y="160" font-size="17" fill="#aabbd0" font-weight="normal">Average precision</text>
+<text x="50" y="210" font-size="36" fill="#e5edf8" font-weight="bold">0.729</text>
+<rect x="319" y="130" width="272" height="106" rx="10" fill="#1b283c"/>
+<text x="337" y="160" font-size="17" fill="#aabbd0" font-weight="normal">Recall</text>
+<text x="337" y="210" font-size="36" fill="#e5edf8" font-weight="bold">78.7%</text>
+<rect x="606" y="130" width="272" height="106" rx="10" fill="#1b283c"/>
+<text x="624" y="160" font-size="17" fill="#aabbd0" font-weight="normal">False alerts</text>
+<text x="624" y="210" font-size="36" fill="#e5edf8" font-weight="bold">42</text>
+<rect x="893" y="130" width="272" height="106" rx="10" fill="#1b283c"/>
+<text x="911" y="160" font-size="17" fill="#aabbd0" font-weight="normal">Illustrative cost</text>
+<text x="911" y="210" font-size="36" fill="#e5edf8" font-weight="bold">202</text>
+<rect x="32" y="255" width="558" height="230" rx="10" fill="#1b283c"/>
+<rect x="606" y="255" width="562" height="230" rx="10" fill="#1b283c"/>
+<text x="50" y="287" font-size="22" fill="#89e0d0" font-weight="bold">Feature ablation / AP</text>
+<text x="50" y="321" font-size="16" fill="#e5edf8" font-weight="normal">all</text>
+<rect x="195" y="307" width="290" height="14" rx="5" fill="#334155"/>
+<rect x="195" y="307" width="211.3380410930656" height="14" rx="5" fill="#38bca7"/>
+<text x="502" y="321" font-size="16" fill="#e5edf8" font-weight="normal">0.729</text>
+<text x="50" y="362" font-size="16" fill="#e5edf8" font-weight="normal">without time</text>
+<rect x="195" y="348" width="290" height="14" rx="5" fill="#334155"/>
+<rect x="195" y="348" width="227.5706207348189" height="14" rx="5" fill="#38bca7"/>
+<text x="502" y="362" font-size="16" fill="#e5edf8" font-weight="normal">0.785</text>
+<text x="50" y="403" font-size="16" fill="#e5edf8" font-weight="normal">without amount</text>
+<rect x="195" y="389" width="290" height="14" rx="5" fill="#334155"/>
+<rect x="195" y="389" width="223.40950392864545" height="14" rx="5" fill="#38bca7"/>
+<text x="502" y="403" font-size="16" fill="#e5edf8" font-weight="normal">0.770</text>
+<text x="50" y="444" font-size="16" fill="#e5edf8" font-weight="normal">pca only</text>
+<rect x="195" y="430" width="290" height="14" rx="5" fill="#334155"/>
+<rect x="195" y="430" width="226.5273413499217" height="14" rx="5" fill="#38bca7"/>
+<text x="502" y="444" font-size="16" fill="#e5edf8" font-weight="normal">0.781</text>
+<text x="625" y="287" font-size="22" fill="#89e0d0" font-weight="bold">95% time-block bootstrap</text>
+<text x="625" y="332" font-size="18" fill="#e5edf8" font-weight="normal">average precision</text>
+<text x="930" y="332" font-size="18" fill="#e5edf8" font-weight="bold">0.600 – 0.850</text>
+<text x="625" y="381" font-size="18" fill="#e5edf8" font-weight="normal">recall</text>
+<text x="930" y="381" font-size="18" fill="#e5edf8" font-weight="bold">0.672 – 0.878</text>
+<text x="625" y="430" font-size="18" fill="#e5edf8" font-weight="normal">cost</text>
+<text x="930" y="430" font-size="18" fill="#e5edf8" font-weight="bold">119.475 – 295.525</text>
+<rect x="32" y="502" width="1136" height="64" rx="10" fill="#1b283c"/>
+<text x="50" y="541" font-size="20" fill="#e5edf8" font-weight="normal">Replay   5,000 transactions  ·  5 fraud labels  ·  p95 2.12 ms local scoring</text>
+<text x="32" y="587" font-size="15" fill="#aabbd0" font-weight="normal">Exploratory research demo · not a production bank decision service</text>
+</g></svg>

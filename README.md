@@ -1,8 +1,43 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Fraud Detection System — applied machine learning and risk scoring" width="100%" />
+</p>
+
 # Fraud Detection System
 
-Experimental transaction risk scoring with chronological evaluation, point-in-time features, cost-sensitive decisions and reproducible baselines. Synthetic data is used initially; results do not establish real-world fraud detection performance.
+**An end-to-end ML engineering portfolio project for transaction risk scoring**, from chronological model evaluation and cost-sensitive decisions to reproducible experiments, explainability, drift monitoring and containerized inference.
 
-Run `python -m fraud.train` and `python -m unittest discover -s tests`.
+[![CI](https://github.com/timspam556-debug/Fraud-Detection-System/actions/workflows/ci.yml/badge.svg)](https://github.com/timspam556-debug/Fraud-Detection-System/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![CatBoost](https://img.shields.io/badge/CatBoost-1.2.10-FFCC00)
+![MLflow](https://img.shields.io/badge/MLflow-3.18-0194E2?logo=mlflow&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-containerized-2496ED?logo=docker&logoColor=white)
+![License MIT](https://img.shields.io/badge/License-MIT-22C55E)
+
+## At a glance
+
+| Real transactions | Average precision | ROC-AUC | Recall |
+|---:|---:|---:|---:|
+| 284,807 | 0.729 | 0.964 | 78.7% |
+
+The tuned CatBoost model detects 59 of 75 fraud labels in a chronological holdout, with 42 false alerts. The project compares seven baselines, tunes eight configurations, evaluates uncertainty via 500 time-block bootstrap repetitions, and replays 5,000 held-out transactions. These are exploratory results on a public anonymized dataset, not production performance claims.
+
+[Dashboard](docs/dashboard.html) · [Experiment results](results/tuned.json) · [API reference](docs/api.md) · [Release audit](docs/review.md)
+
+![Aggregate experiment dashboard preview](docs/assets/dashboard-preview.svg)
+
+## Quickstart (no dataset required)
+
+Python 3.12 is the tested runtime.
+
+```sh
+python -m venv .venv
+# Activate the virtual environment for your shell.
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python -m fraud.train
+```
+
+The synthetic benchmark is independent of the real-data pipeline. See the real-data setup below for training the deployable model.
 
 ## Real transaction benchmark
 
@@ -46,15 +81,18 @@ The API accepts a JSON object containing Time, Amount and V1–V28 at POST /scor
 
 ## Reproduce and inspect
 
-[![CI](https://github.com/timspam556-debug/Fraud-Detection-System/actions/workflows/ci.yml/badge.svg)](https://github.com/timspam556-debug/Fraud-Detection-System/actions/workflows/ci.yml)
-
 ```mermaid
 flowchart LR
-    A[Chronological data] --> B[Fit and tune]
-    B --> C[Calibrate and select threshold]
-    C --> D[Risk API]
-    C --> E[Offline reports]
-    E --> F[Dashboard and MLflow]
+    A[Validated transaction data] --> B[Chronological splits]
+    B --> C[Model selection and refit]
+    C --> D[Calibration]
+    D --> E[Threshold selection]
+    E --> F[Trusted model artifact]
+    F --> G[REST API / Docker]
+    F --> H[Replay and holdout evaluation]
+    H --> I[Bootstrap / SHAP / PSI]
+    I --> J[Dashboard and reports]
+    H --> K[MLflow]
 ```
 
 After training locally:
@@ -64,8 +102,9 @@ python -m fraud.analysis
 python -m fraud.replay --limit 5000 --window 500
 pip install -r requirements-tracking.txt
 python -m fraud.tracking
-mlflow ui --backend-store-uri sqlite:///mlflow.db
 python -m fraud.dashboard
+# Run these servers in separate terminals:
+mlflow ui --backend-store-uri sqlite:///mlflow.db
 python -m http.server --directory docs 8000
 ```
 
@@ -86,3 +125,18 @@ CI trains a separate synthetic fixture for the Docker smoke test (no dataset or 
 See [release audit](docs/review.md) for the findings and residual limitations.
 
 The baseline report was regenerated after disabling automatic random early stopping in HistGradientBoosting. The tuned model uses the same chronological protocol as before. The test period has been examined repeatedly; a genuinely independent future dataset is required for confirmatory evaluation. The replay is a sequential offline simulation, not a broker or production stream.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `fraud/data.py`, `fraud/features.py` | Synthetic stream and point-in-time feature state |
+| `fraud/real.py`, `fraud/tune.py` | Real-data benchmark and tuned chronological model |
+| `fraud/inference.py`, `fraud/api.py` | Trusted artifact loading and local HTTP scoring |
+| `fraud/explain.py`, `fraud/drift.py`, `fraud/analysis.py` | SHAP, PSI, ablations and uncertainty |
+| `fraud/replay.py`, `fraud/tracking.py` | Offline transaction replay and MLflow |
+| `results/`, `docs/`, `tests/` | Aggregate evidence, documentation and automated tests |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [LICENSE](LICENSE). The source code license does not grant rights to third-party datasets.
