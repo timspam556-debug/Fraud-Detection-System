@@ -43,3 +43,41 @@ The tuning pipeline uses five chronological periods (50/10/10/10/20): fit, hyper
 - [PSI drift report](results/drift.json) (fixed reference quantiles; 0.25 is a heuristic)
 
 The API accepts a JSON object containing Time, Amount and V1–V28 at POST /score and returns calibrated risk, threshold and flag. The model is trained locally and excluded from Git. Only load trusted joblib artifacts. This demo has no production authentication and does not make actual banking decisions.
+
+## Reproduce and inspect
+
+[![CI](https://github.com/timspam556-debug/Fraud-Detection-System/actions/workflows/ci.yml/badge.svg)](https://github.com/timspam556-debug/Fraud-Detection-System/actions/workflows/ci.yml)
+
+```mermaid
+flowchart LR
+    A[Chronological data] --> B[Fit and tune]
+    B --> C[Calibrate and select threshold]
+    C --> D[Risk API]
+    C --> E[Offline reports]
+    E --> F[Dashboard and MLflow]
+```
+
+After training locally:
+
+```sh
+python -m fraud.analysis
+python -m fraud.replay --limit 1000
+pip install -r requirements-tracking.txt
+python -m fraud.tracking
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+python -m fraud.dashboard
+python -m http.server --directory docs 8000
+```
+
+Open http://localhost:8000/dashboard.html for the aggregate-only dashboard.
+The ablations use a fixed uncalibrated CatBoost configuration and independently selected thresholds; they are sensitivity checks, not model selection. Bootstrap intervals resample contiguous test blocks and are conditional on the fitted model, not uncertainty across model retraining. Replay measures local sequential scoring, not network latency or production throughput.
+
+## Container smoke test
+
+```sh
+docker build -t fraud-demo .
+docker run --rm -p 127.0.0.1:8080:8080 -v "$PWD/artifacts/model.joblib:/app/artifacts/model.joblib:ro" fraud-demo
+curl http://localhost:8080/health
+```
+
+CI trains a separate synthetic fixture for the Docker smoke test (no dataset or trained real model required). The synthetic fixture is not suitable for fraud scoring.

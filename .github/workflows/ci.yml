@@ -11,3 +11,20 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests
       - run: python -m fraud.train
+  container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m fraud.fixture
+      - run: docker build -t fraud-demo .
+      - run: |
+          docker run -d --name fraud -p 127.0.0.1:8080:8080 -v "$PWD/artifacts/ci-model.joblib:/app/artifacts/model.joblib:ro" fraud-demo
+          curl -fsS --retry 15 --retry-all-errors http://127.0.0.1:8080/health
+          python -c 'import json; print(json.dumps(dict.fromkeys(["Time", "Amount"] + [f"V{i}" for i in range(1,29)], 0)))' > /tmp/transaction.json
+          curl -fsS -H 'Content-Type: application/json' -d @/tmp/transaction.json http://127.0.0.1:8080/score | python -c 'import json,sys; d=json.load(sys.stdin); assert 0 <= d["risk"] <= 1 and isinstance(d["flag"], bool)'
+      - if: always()
+        run: docker logs fraud || true

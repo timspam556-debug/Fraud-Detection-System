@@ -6,7 +6,7 @@ from fraud.real import COLS
 
 def psi(reference, current, bins=10):
     edges=np.unique(np.quantile(reference,np.linspace(0,1,bins+1)))
-    if len(edges)<2: edges=np.array([-np.inf, np.inf])
+    if len(edges)<2: edges=np.array([-np.inf, edges[0], np.nextafter(edges[0], np.inf), np.inf])
     else: edges=np.r_[-np.inf,edges[1:-1],np.inf]
     a=np.histogram(reference,bins=edges)[0]+.5
     b=np.histogram(current,bins=edges)[0]+.5
