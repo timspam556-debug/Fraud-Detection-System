@@ -9,12 +9,12 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss
 from catboost import CatBoostClassifier
-from fraud.real import COLS, metrics, threshold_on_validation
+from fraud.real import COLS, metrics, threshold_on_validation, load_transactions, chronological_boundaries, dataset_sha256
 
 def run(path):
-    df=pd.read_csv(path).sort_values("Time",kind="stable").reset_index(drop=True)
+    df=load_transactions(path)
     x=df[COLS]; y=df.Class.to_numpy(dtype=int); times=df.Time.to_numpy()
-    a,b,c,d=[int(np.searchsorted(times,times[int(len(df)*f)],side="left")) for f in (.5,.6,.7,.8)]
+    a,b,c,d=chronological_boundaries(df,(.5,.6,.7,.8))
     candidates=[]
     for leaves in (7,15,31):
         for lr in (.03,.1):
@@ -38,12 +38,14 @@ def run(path):
     def calibrated(X): return calibrator.predict_proba(logits(model.predict_proba(X)[:,1]))[:,1]
     t=threshold_on_validation(y[c:d],calibrated(x.iloc[c:d]))
     raw=model.predict_proba(x.iloc[d:])[:,1]; p=calibrated(x.iloc[d:])
-    report={"selected":name,"selection_metric":"validation average precision","candidates":scores,
+    report={"dataset_sha256":dataset_sha256(path),"selected":name,"selection_metric":"validation average precision","candidates":scores,
             "splits":[{"size":len(z),"positives":int(z.sum())} for z in (y[:a],y[a:b],y[b:c],y[c:d],y[d:])],
             "threshold":t,"test":metrics(y[d:],p,t),"raw_brier":float(brier_score_loss(y[d:],raw)),
             "calibrated_brier":float(brier_score_loss(y[d:],p))}
     Path("artifacts").mkdir(exist_ok=True)
-    joblib.dump({"model":model,"calibrator":calibrator,"threshold":t,"columns":COLS}, "artifacts/model.joblib")
+    Path("results").mkdir(exist_ok=True)
+    joblib.dump({"model":model,"calibrator":calibrator,"threshold":t,"columns":COLS,"dataset_sha256":report["dataset_sha256"]}, "artifacts/model.joblib")
+    report["artifact_sha256"]=dataset_sha256("artifacts/model.joblib")
     Path("results/tuned.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
 if __name__=="__main__":

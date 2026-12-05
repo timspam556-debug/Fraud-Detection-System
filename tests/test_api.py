@@ -27,5 +27,9 @@ class ApiTests(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as error:
                 urllib.request.urlopen(urllib.request.Request(url+"/score",data=b'{}'))
             self.assertEqual(error.exception.code,400)
+            for body in (b'{"x":0,"x":1}', b'not-json', b'['*1200+b']'*1200):
+                with self.assertRaises(urllib.error.HTTPError) as error:
+                    urllib.request.urlopen(urllib.request.Request(url+"/score",data=body))
+                self.assertEqual(error.exception.code,400)
         finally:
             server.shutdown();worker.join();server.server_close()

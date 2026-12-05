@@ -13,19 +13,19 @@ pip install -r requirements.txt -r requirements-boosters.txt
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python -m fraud.real
 ```
 
-The experiment uses 284,807 anonymized transactions (492 positives). Chronological splits keep equal timestamps together; preprocessing is fitted on training data only. Thresholds minimize an illustrative cost on validation (FN=10, FP=1). The final model is selected by validation cost.
+The experiment uses 284,807 anonymized transactions (492 positives). Chronological splits keep equal timestamps together; preprocessing is fitted on training data only. Thresholds minimize an illustrative cost on validation (FN=10, FP=1). The baseline winner is selected by validation cost. HistGradientBoosting internal random early stopping is disabled to preserve a fixed training protocol.
 
 | Model | Test average precision | Test recall | Test cost |
 |---|---:|---:|---:|
-| Logistic | .693 | .800 | 219 |
-| Balanced logistic | .744 | .733 | 221 |
-| HistGradientBoosting | .274 | .547 | 396 |
-| Balanced HistGradientBoosting | .758 | .747 | 206 |
-| CatBoost | .769 | .760 | 190 |
-| LightGBM | .064 | .240 | 621 |
-| XGBoost | .610 | .707 | 238 |
+| Logistic | 0.693 | 0.800 | 219 |
+| Balanced logistic | 0.744 | 0.733 | 221 |
+| HistGradientBoosting | 0.001 | 0.000 | 750 |
+| Balanced HistGradientBoosting | 0.777 | 0.747 | 203 |
+| CatBoost | 0.769 | 0.760 | 190 |
+| LightGBM | 0.040 | 0.227 | 661 |
+| XGBoost | 0.610 | 0.707 | 238 |
 
-Selected on validation: balanced HistGradientBoosting. No-alert test cost: 750. Detailed results and dataset SHA-256 are in [results/real.json](results/real.json). The test set has only 75 positive examples, and the data spans two days; estimates have substantial uncertainty. These are initial fixed-parameter comparisons, not tuned model rankings or bank savings estimates. The PCA columns do not expose customer IDs or merchant history, so the synthetic history-feature pipeline is a separate experiment.
+Selected on validation: balanced logistic regression. No-alert test cost: 750. Detailed results and dataset SHA-256 are in [results/real.json](results/real.json). The test set has only 75 positive examples, and the data spans two days; estimates have substantial uncertainty. These are initial fixed-parameter comparisons, not tuned model rankings or bank savings estimates. The PCA columns do not expose customer IDs or merchant history, so the synthetic history-feature pipeline is a separate experiment.
 
 ## Tuned model and serving
 
@@ -40,9 +40,9 @@ The tuning pipeline uses five chronological periods (50/10/10/10/20): fit, hyper
 
 - [Tuning report](results/tuned.json)
 - [SHAP global importance](results/shap.json) (development sample, raw logit units)
-- [PSI drift report](results/drift.json) (fixed reference quantiles; 0.25 is a heuristic)
+- [PSI drift report](results/drift.json) (fixed reference quantiles; 0.25 is a heuristic; drift in elapsed Time is expected by construction)
 
-The API accepts a JSON object containing Time, Amount and V1–V28 at POST /score and returns calibrated risk, threshold and flag. The model is trained locally and excluded from Git. Only load trusted joblib artifacts. This demo has no production authentication and does not make actual banking decisions.
+The API accepts a JSON object containing Time, Amount and V1–V28 at POST /score and returns calibrated risk, threshold and flag. The model is trained locally and excluded from Git. SHA-256 provenance connects the model with the input dataset; analysis and replay reject a different dataset. Only load trusted joblib artifacts. This demo has no production authentication and does not make actual banking decisions.
 
 ## Reproduce and inspect
 
@@ -61,7 +61,7 @@ After training locally:
 
 ```sh
 python -m fraud.analysis
-python -m fraud.replay --limit 1000
+python -m fraud.replay --limit 5000 --window 500
 pip install -r requirements-tracking.txt
 python -m fraud.tracking
 mlflow ui --backend-store-uri sqlite:///mlflow.db
@@ -81,3 +81,8 @@ curl http://localhost:8080/health
 ```
 
 CI trains a separate synthetic fixture for the Docker smoke test (no dataset or trained real model required). The synthetic fixture is not suitable for fraud scoring.
+
+## Review notes
+See [release audit](docs/review.md) for the findings and residual limitations.
+
+The baseline report was regenerated after disabling automatic random early stopping in HistGradientBoosting. The tuned model uses the same chronological protocol as before. The test period has been examined repeatedly; a genuinely independent future dataset is required for confirmatory evaluation. The replay is a sequential offline simulation, not a broker or production stream.

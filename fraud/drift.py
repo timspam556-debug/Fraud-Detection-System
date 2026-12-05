@@ -2,7 +2,7 @@
 import json
 import numpy as np
 import pandas as pd
-from fraud.real import COLS
+from fraud.real import load_transactions, chronological_boundaries, COLS
 
 def psi(reference, current, bins=10):
     edges=np.unique(np.quantile(reference,np.linspace(0,1,bins+1)))
@@ -14,11 +14,12 @@ def psi(reference, current, bins=10):
     return float(np.sum((b-a)*np.log(b/a)))
 
 def report(path):
-    df=pd.read_csv(path).sort_values("Time",kind="stable")
-    n=len(df); reference=df.iloc[:int(.6*n)]
+    df=load_transactions(path)
+    n=len(df); cuts=chronological_boundaries(df,(.6,.7,.8,.9),require_classes=False)
+    reference=df.iloc[:cuts[0]]
     windows=[]
-    for start,end in ((.6,.7),(.7,.8),(.8,.9),(.9,1.)):
-        current=df.iloc[int(n*start):int(n*end)]
+    for start,end,left,right in zip((.6,.7,.8,.9),(.7,.8,.9,1.),cuts,cuts[1:]+[n]):
+        current=df.iloc[left:right]
         scores={col:psi(reference[col],current[col]) for col in COLS}
         windows.append({"start_fraction":start,"end_fraction":end,"prevalence":float(current.Class.mean()),
                         "psi":scores,"flagged":[k for k,v in scores.items() if v>=.25]})

@@ -1,6 +1,14 @@
 """Local demonstration REST API; not a bank decision service."""
 import json
 import os
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from fraud.inference import Scorer
 
@@ -19,9 +27,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             n=int(self.headers.get("Content-Length","0"))
             if not 0<n<=16384: raise ValueError("invalid request size")
-            row=json.loads(self.rfile.read(n))
+            body = self.rfile.read(n)
+            if len(body) != n:
+                raise ValueError("incomplete request")
+            row=json.loads(body, object_pairs_hook=unique_object)
             self.send_json(200,self.server.scorer.predict(row))
-        except (ValueError,TypeError,UnicodeError):
+        except TimeoutError:
+            self.send_json(408,{"error":"request timeout"})
+        except (ValueError,TypeError,UnicodeError,RecursionError):
             self.send_json(400,{"error":"invalid transaction"})
 
 if __name__=="__main__":

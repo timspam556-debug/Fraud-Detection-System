@@ -31,22 +31,44 @@ def metrics(y,p,t):
                 precision=float(precision_score(y,pred,zero_division=0)), recall=float(recall_score(y,pred,zero_division=0)),
                 alerts=int(pred.sum()), cost=cost(y,p,t), confusion=confusion_matrix(y,pred,labels=[0,1]).tolist())
 
-def run(path):
+def load_transactions(path):
+    """Validate the dataset before sorting, preserving stable order for ties."""
     df = pd.read_csv(path)
-    if set(df.columns) != set(COLS+["Class"]) or not np.isfinite(df.to_numpy()).all() or not set(df.Class.unique()) <= {0,1}:
-        raise ValueError("unexpected dataset schema")
-    df = df.sort_values("Time",kind="stable").reset_index(drop=True)
-    # Keep equal timestamps together across boundaries.
-    times=df.Time.to_numpy()
-    a,b=[int(np.searchsorted(times,times[int(len(df)*f)],side="left")) for f in (.6,.8)]
-    x=df[COLS]; y=df.Class.to_numpy(dtype=int)
-    if any(len(np.unique(z))!=2 for z in (y[:a],y[a:b],y[b:])):
-        raise ValueError("each split must contain both classes")
+    if (set(df.columns) != set(COLS + ["Class"]) or df.empty
+            or not all(pd.api.types.is_numeric_dtype(df[c]) for c in df)
+            or not np.isfinite(df.to_numpy()).all()
+            or not set(df.Class.unique()) <= {0, 1}
+            or (df[["Time", "Amount"]] < 0).any().any()):
+        raise ValueError("unexpected dataset schema or values")
+    return df.sort_values("Time", kind="stable").reset_index(drop=True)
+
+
+def chronological_boundaries(df, fractions, require_classes=True):
+    times = df.Time.to_numpy()
+    cuts = [int(np.searchsorted(times, times[int(len(df)*f)], side="left"))
+            for f in fractions]
+    parts = np.split(df.Class.to_numpy(), cuts)
+    if any(len(z) == 0 or (require_classes and len(np.unique(z)) != 2) for z in parts):
+        raise ValueError("chronological splits must be nonempty and contain both classes when required")
+    return cuts
+
+
+def dataset_sha256(path):
+    with open(path, "rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def run(path):
+    df = load_transactions(path)
+    a, b = chronological_boundaries(df, (.6, .8))
+    times = df.Time.to_numpy()
+    x = df[COLS]
+    y = df.Class.to_numpy(dtype=int)
     models={
         "logistic":make_pipeline(StandardScaler(),LogisticRegression(max_iter=500)),
         "logistic_balanced":make_pipeline(StandardScaler(),LogisticRegression(max_iter=500,class_weight="balanced")),
-        "hist_gradient_boosting":HistGradientBoostingClassifier(max_iter=100,max_leaf_nodes=15,random_state=42),
-        "hist_gradient_boosting_balanced":HistGradientBoostingClassifier(max_iter=100,max_leaf_nodes=15,class_weight="balanced",random_state=42),
+        "hist_gradient_boosting":HistGradientBoostingClassifier(max_iter=100,max_leaf_nodes=15,random_state=42,early_stopping=False),
+        "hist_gradient_boosting_balanced":HistGradientBoostingClassifier(max_iter=100,max_leaf_nodes=15,class_weight="balanced",random_state=42,early_stopping=False),
     }
     # Optional external boosters are compared with the identical split.
     try:
@@ -61,7 +83,7 @@ def run(path):
         from xgboost import XGBClassifier
         models["xgboost"]=XGBClassifier(n_estimators=200,max_depth=4,n_jobs=2,random_state=42,eval_metric="logloss")
     except ImportError: pass
-    report={"dataset":"ULB creditcard.csv","sha256":hashlib.sha256(Path(path).read_bytes()).hexdigest(),
+    report={"dataset":"ULB creditcard.csv","sha256":dataset_sha256(path),
             "rows":len(df),"positives":int(y.sum()),"splits":[{"size":len(z),"positives":int(z.sum())} for z in (y[:a],y[a:b],y[b:])],
             "time_boundaries":[float(times[a]),float(times[b])],"false_negative_cost":10,"false_positive_cost":1,
             "never_flag_cost":int(10*y[b:].sum()),"models":{}}

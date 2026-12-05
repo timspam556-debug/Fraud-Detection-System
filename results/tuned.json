@@ -1,4 +1,5 @@
 {
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
   "selected": "cat_4",
   "selection_metric": "validation average precision",
   "candidates": {
@@ -53,5 +54,6 @@
     ]
   },
   "raw_brier": 0.0004508457314358163,
-  "calibrated_brier": 0.0004518070637073333
+  "calibrated_brier": 0.0004518070637073333,
+  "artifact_sha256": "16339543baf858d35a45d600e8a80930db45a0144876410e48408298c9244443"
 }

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier
 from sklearn.metrics import average_precision_score, recall_score
-from fraud.real import COLS, metrics, threshold_on_validation
+from fraud.real import load_transactions, chronological_boundaries, dataset_sha256, COLS, metrics, threshold_on_validation
 from fraud.train import cost
 
 def bootstrap(y,p,t,blocks=100,repeats=500):
@@ -20,10 +20,12 @@ def bootstrap(y,p,t,blocks=100,repeats=500):
     return dict(zip(("average_precision","recall","cost"),np.quantile(samples,[.025,.975],axis=0).T.tolist()))
 
 def run():
-    df=pd.read_csv("data/creditcard.csv").sort_values("Time",kind="stable")
+    df=load_transactions("data/creditcard.csv")
     times=df.Time.to_numpy(); y=df.Class.to_numpy()
-    a,b,c=[int(np.searchsorted(times,times[int(len(df)*f)],side="left")) for f in (.6,.7,.8)]
+    a,b,c=chronological_boundaries(df,(.6,.7,.8))
     artifact=joblib.load("artifacts/model.joblib")
+    if artifact.get("dataset_sha256") != dataset_sha256("data/creditcard.csv"):
+        raise ValueError("dataset does not match model provenance")
     m=artifact["model"]; calibrator=artifact["calibrator"]
     raw=m.predict_proba(df[COLS].iloc[c:])[:,1]
     p=np.clip(raw,1e-7,1-1e-7)

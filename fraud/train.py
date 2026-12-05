@@ -16,7 +16,7 @@ def cost(y, p, threshold):
 
 def evaluate(y,p,threshold):
     pred=p>=threshold
-    return dict(pr_auc=float(average_precision_score(y,p)),roc_auc=float(roc_auc_score(y,p)),
+    return dict(average_precision=float(average_precision_score(y,p)),roc_auc=float(roc_auc_score(y,p)),
                 precision=float(precision_score(y,pred,zero_division=0)),recall=float(recall_score(y,pred,zero_division=0)),
                 cost=cost(y,p,threshold),confusion=confusion_matrix(y,pred,labels=[0,1]).tolist())
 
@@ -25,7 +25,7 @@ def run(n=30000):
     x=transform(df); y=df.fraud.to_numpy()
     a,b=int(.6*n),int(.8*n)
     models={"logistic":make_pipeline(StandardScaler(),LogisticRegression(max_iter=500)),
-            "hist_gradient_boosting":HistGradientBoostingClassifier(max_iter=100,max_leaf_nodes=15,random_state=42)}
+            "hist_gradient_boosting":HistGradientBoostingClassifier(max_iter=100,max_leaf_nodes=15,random_state=42,early_stopping=False)}
     report={"data":"synthetic","split_sizes":[a,b-a,n-b],"test_prevalence":float(y[b:].mean()),
             "cost_assumption":{"false_negative":10,"false_positive":1},"models":{}}
     for name,model in models.items():

@@ -5,15 +5,18 @@ import joblib
 import numpy as np
 import pandas as pd
 from catboost import Pool
-from fraud.real import COLS
+from fraud.real import load_transactions, chronological_boundaries, dataset_sha256, COLS
 
 def run():
     artifact=joblib.load("artifacts/model.joblib")
+    if artifact.get("dataset_sha256") != dataset_sha256("data/creditcard.csv"):
+        raise ValueError("dataset does not match model provenance")
     model=artifact["model"]
     if not hasattr(model,"get_feature_importance"):
         raise ValueError("SHAP export currently supports CatBoost artifacts")
-    df=pd.read_csv("data/creditcard.csv").sort_values("Time",kind="stable")
-    sample=df.iloc[:int(.6*len(df))].sample(n=1000,random_state=42)[COLS]
+    df=load_transactions("data/creditcard.csv")
+    sample=df.iloc[:chronological_boundaries(df,(.6,),require_classes=False)[0]]
+    sample=sample.sample(n=min(1000,len(sample)),random_state=42)[COLS]
     values=model.get_feature_importance(Pool(sample),type="ShapValues",thread_count=2)
     raw=model.predict(sample,prediction_type="RawFormulaVal")
     np.testing.assert_allclose(values.sum(axis=1),raw,rtol=1e-6,atol=1e-6)

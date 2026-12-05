@@ -104,75 +104,75 @@
       }
     },
     "hist_gradient_boosting": {
-      "threshold": 0.08855948277861023,
+      "threshold": 1.0000000000000002,
       "validation": {
-        "average_precision": 0.14817810640543475,
-        "roc_auc": 0.6763856800473048,
-        "precision": 0.23622047244094488,
-        "recall": 0.5263157894736842,
-        "alerts": 127,
-        "cost": 367.0,
+        "average_precision": 0.0010006495444411284,
+        "roc_auc": 0.49636242224018556,
+        "precision": 0.0,
+        "recall": 0.0,
+        "alerts": 0,
+        "cost": 570.0,
         "confusion": [
           [
-            56809,
-            97
+            56906,
+            0
           ],
           [
-            27,
-            30
+            57,
+            0
           ]
         ]
       },
       "test": {
-        "average_precision": 0.273581194884175,
-        "roc_auc": 0.6948011555071164,
-        "precision": 0.422680412371134,
-        "recall": 0.5466666666666666,
-        "alerts": 97,
-        "cost": 396.0,
+        "average_precision": 0.001316667251852112,
+        "roc_auc": 0.49668641341607045,
+        "precision": 0.0,
+        "recall": 0.0,
+        "alerts": 0,
+        "cost": 750.0,
         "confusion": [
           [
-            56831,
-            56
+            56887,
+            0
           ],
           [
-            34,
-            41
+            75,
+            0
           ]
         ]
       }
     },
     "hist_gradient_boosting_balanced": {
-      "threshold": 0.8792049993970817,
+      "threshold": 0.5469121371821819,
       "validation": {
-        "average_precision": 0.7680450853561883,
-        "roc_auc": 0.9678084079562418,
-        "precision": 0.7213114754098361,
-        "recall": 0.7719298245614035,
-        "alerts": 61,
-        "cost": 147.0,
+        "average_precision": 0.7263254147326016,
+        "roc_auc": 0.9427627956476083,
+        "precision": 0.75,
+        "recall": 0.7368421052631579,
+        "alerts": 56,
+        "cost": 164.0,
         "confusion": [
           [
-            56889,
-            17
+            56892,
+            14
           ],
           [
-            13,
-            44
+            15,
+            42
           ]
         ]
       },
       "test": {
-        "average_precision": 0.7584591269824387,
-        "roc_auc": 0.9763293312473266,
-        "precision": 0.7777777777777778,
+        "average_precision": 0.7765525629650808,
+        "roc_auc": 0.9559905309355975,
+        "precision": 0.8115942028985508,
         "recall": 0.7466666666666667,
-        "alerts": 72,
-        "cost": 206.0,
+        "alerts": 69,
+        "cost": 203.0,
         "confusion": [
           [
-            56871,
-            16
+            56874,
+            13
           ],
           [
             19,
@@ -223,38 +223,38 @@
     "lightgbm": {
       "threshold": 1.0,
       "validation": {
-        "average_precision": 0.027654966051326786,
-        "roc_auc": 0.5784867750510075,
-        "precision": 0.16981132075471697,
-        "recall": 0.15789473684210525,
-        "alerts": 53,
-        "cost": 524.0,
+        "average_precision": 0.05928476347017919,
+        "roc_auc": 0.6571525155982073,
+        "precision": 0.18556701030927836,
+        "recall": 0.3157894736842105,
+        "alerts": 97,
+        "cost": 469.0,
         "confusion": [
           [
-            56862,
-            44
+            56827,
+            79
           ],
           [
-            48,
-            9
+            39,
+            18
           ]
         ]
       },
       "test": {
-        "average_precision": 0.0636093627635815,
-        "roc_auc": 0.6194448643802626,
-        "precision": 0.2608695652173913,
-        "recall": 0.24,
-        "alerts": 69,
-        "cost": 621.0,
+        "average_precision": 0.04033795056592209,
+        "roc_auc": 0.6125738159274818,
+        "precision": 0.17346938775510204,
+        "recall": 0.22666666666666666,
+        "alerts": 98,
+        "cost": 661.0,
         "confusion": [
           [
-            56836,
-            51
+            56806,
+            81
           ],
           [
-            57,
-            18
+            58,
+            17
           ]
         ]
       }
@@ -299,5 +299,5 @@
       }
     }
   },
-  "selected_by_validation_cost": "hist_gradient_boosting_balanced"
+  "selected_by_validation_cost": "logistic_balanced"
 }
