@@ -1,0 +1,6 @@
+.git
+data
+artifacts
+mlruns
+mlartifacts
+__pycache__

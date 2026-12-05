@@ -4,3 +4,6 @@ artifacts/
 *.pyc
 
 data/
+mlflow.db
+mlruns/
+mlartifacts/
