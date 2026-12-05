@@ -1,0 +1,303 @@
+{
+  "dataset": "ULB creditcard.csv",
+  "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "rows": 284807,
+  "positives": 492,
+  "splits": [
+    {
+      "size": 170882,
+      "positives": 360
+    },
+    {
+      "size": 56963,
+      "positives": 57
+    },
+    {
+      "size": 56962,
+      "positives": 75
+    }
+  ],
+  "time_boundaries": [
+    120396.0,
+    145248.0
+  ],
+  "false_negative_cost": 10,
+  "false_positive_cost": 1,
+  "never_flag_cost": 750,
+  "models": {
+    "logistic": {
+      "threshold": 0.05171828488047544,
+      "validation": {
+        "average_precision": 0.6503599224270247,
+        "roc_auc": 0.9677711042094042,
+        "precision": 0.4339622641509434,
+        "recall": 0.8070175438596491,
+        "alerts": 106,
+        "cost": 170.0,
+        "confusion": [
+          [
+            56846,
+            60
+          ],
+          [
+            11,
+            46
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.6926035086909739,
+        "roc_auc": 0.973072230913917,
+        "precision": 0.46511627906976744,
+        "recall": 0.8,
+        "alerts": 129,
+        "cost": 219.0,
+        "confusion": [
+          [
+            56818,
+            69
+          ],
+          [
+            15,
+            60
+          ]
+        ]
+      }
+    },
+    "logistic_balanced": {
+      "threshold": 0.9995750260365779,
+      "validation": {
+        "average_precision": 0.7717971439399925,
+        "roc_auc": 0.9710501343859772,
+        "precision": 0.6376811594202898,
+        "recall": 0.7719298245614035,
+        "alerts": 69,
+        "cost": 155.0,
+        "confusion": [
+          [
+            56881,
+            25
+          ],
+          [
+            13,
+            44
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.7437148517235656,
+        "roc_auc": 0.9820986634321842,
+        "precision": 0.7236842105263158,
+        "recall": 0.7333333333333333,
+        "alerts": 76,
+        "cost": 221.0,
+        "confusion": [
+          [
+            56866,
+            21
+          ],
+          [
+            20,
+            55
+          ]
+        ]
+      }
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.08855948277861023,
+      "validation": {
+        "average_precision": 0.14817810640543475,
+        "roc_auc": 0.6763856800473048,
+        "precision": 0.23622047244094488,
+        "recall": 0.5263157894736842,
+        "alerts": 127,
+        "cost": 367.0,
+        "confusion": [
+          [
+            56809,
+            97
+          ],
+          [
+            27,
+            30
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.273581194884175,
+        "roc_auc": 0.6948011555071164,
+        "precision": 0.422680412371134,
+        "recall": 0.5466666666666666,
+        "alerts": 97,
+        "cost": 396.0,
+        "confusion": [
+          [
+            56831,
+            56
+          ],
+          [
+            34,
+            41
+          ]
+        ]
+      }
+    },
+    "hist_gradient_boosting_balanced": {
+      "threshold": 0.8792049993970817,
+      "validation": {
+        "average_precision": 0.7680450853561883,
+        "roc_auc": 0.9678084079562418,
+        "precision": 0.7213114754098361,
+        "recall": 0.7719298245614035,
+        "alerts": 61,
+        "cost": 147.0,
+        "confusion": [
+          [
+            56889,
+            17
+          ],
+          [
+            13,
+            44
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.7584591269824387,
+        "roc_auc": 0.9763293312473266,
+        "precision": 0.7777777777777778,
+        "recall": 0.7466666666666667,
+        "alerts": 72,
+        "cost": 206.0,
+        "confusion": [
+          [
+            56871,
+            16
+          ],
+          [
+            19,
+            56
+          ]
+        ]
+      }
+    },
+    "catboost": {
+      "threshold": 0.06620343827827667,
+      "validation": {
+        "average_precision": 0.7591054352421021,
+        "roc_auc": 0.9697531355186546,
+        "precision": 0.8235294117647058,
+        "recall": 0.7368421052631579,
+        "alerts": 51,
+        "cost": 159.0,
+        "confusion": [
+          [
+            56897,
+            9
+          ],
+          [
+            15,
+            42
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.768570535794135,
+        "roc_auc": 0.9749662781772052,
+        "precision": 0.8507462686567164,
+        "recall": 0.76,
+        "alerts": 67,
+        "cost": 190.0,
+        "confusion": [
+          [
+            56877,
+            10
+          ],
+          [
+            18,
+            57
+          ]
+        ]
+      }
+    },
+    "lightgbm": {
+      "threshold": 1.0,
+      "validation": {
+        "average_precision": 0.027654966051326786,
+        "roc_auc": 0.5784867750510075,
+        "precision": 0.16981132075471697,
+        "recall": 0.15789473684210525,
+        "alerts": 53,
+        "cost": 524.0,
+        "confusion": [
+          [
+            56862,
+            44
+          ],
+          [
+            48,
+            9
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.0636093627635815,
+        "roc_auc": 0.6194448643802626,
+        "precision": 0.2608695652173913,
+        "recall": 0.24,
+        "alerts": 69,
+        "cost": 621.0,
+        "confusion": [
+          [
+            56836,
+            51
+          ],
+          [
+            57,
+            18
+          ]
+        ]
+      }
+    },
+    "xgboost": {
+      "threshold": 0.02678966335952282,
+      "validation": {
+        "average_precision": 0.6057540127312604,
+        "roc_auc": 0.8609558329803351,
+        "precision": 0.7608695652173914,
+        "recall": 0.6140350877192983,
+        "alerts": 46,
+        "cost": 231.0,
+        "confusion": [
+          [
+            56895,
+            11
+          ],
+          [
+            22,
+            35
+          ]
+        ]
+      },
+      "test": {
+        "average_precision": 0.6096048376759352,
+        "roc_auc": 0.9078044778830547,
+        "precision": 0.7464788732394366,
+        "recall": 0.7066666666666667,
+        "alerts": 71,
+        "cost": 238.0,
+        "confusion": [
+          [
+            56869,
+            18
+          ],
+          [
+            22,
+            53
+          ]
+        ]
+      }
+    }
+  },
+  "selected_by_validation_cost": "hist_gradient_boosting_balanced"
+}
