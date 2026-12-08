@@ -5,6 +5,13 @@ import pandas as pd
 from fraud.real import load_transactions, chronological_boundaries, COLS
 
 def psi(reference, current, bins=10):
+    if isinstance(bins, bool) or not isinstance(bins, (int, np.integer)) or bins < 2:
+        raise ValueError("bins must be an integer >= 2")
+    reference = np.asarray(reference, dtype=float)
+    current = np.asarray(current, dtype=float)
+    for name, values in (("reference", reference), ("current", current)):
+        if values.ndim != 1 or not values.size or not np.isfinite(values).all():
+            raise ValueError(f"{name} must be a non-empty finite 1-D sample")
     edges=np.unique(np.quantile(reference,np.linspace(0,1,bins+1)))
     if len(edges)<2: edges=np.array([-np.inf, edges[0], np.nextafter(edges[0], np.inf), np.inf])
     else: edges=np.r_[-np.inf,edges[1:-1],np.inf]
