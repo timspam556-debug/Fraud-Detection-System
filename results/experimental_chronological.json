@@ -1,0 +1,53 @@
+{
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "selected": "cat_4_500",
+  "selection_metric": "development average precision",
+  "splits": [
+    {
+      "size": 142403,
+      "positives": 269
+    },
+    {
+      "size": 28479,
+      "positives": 91
+    },
+    {
+      "size": 28482,
+      "positives": 24
+    },
+    {
+      "size": 28481,
+      "positives": 33
+    },
+    {
+      "size": 56962,
+      "positives": 75
+    }
+  ],
+  "threshold": 0.09253803337589937,
+  "decision_calibrated": false,
+  "threshold_validation_raw_cost": 81,
+  "threshold_validation_calibrated_cost": 81,
+  "test": {
+    "average_precision": 0.770404265939978,
+    "roc_auc": 0.9755524695155894,
+    "precision": 0.9122807017543859,
+    "recall": 0.6933333333333334,
+    "alerts": 57,
+    "cost": 235,
+    "confusion": [
+      [
+        56882,
+        5
+      ],
+      [
+        23,
+        52
+      ]
+    ]
+  },
+  "raw_brier": 0.0004678384941929967,
+  "calibrated_brier": 0.00045826620271500774,
+  "source_run": "https://github.com/timspam556-debug/Fraud-Detection-System/actions/runs/50044632922",
+  "note": "Exploratory holdout; previously examined in earlier experiments. This candidate is NOT a cost improvement over published tuned model (cost 202)."
+}
