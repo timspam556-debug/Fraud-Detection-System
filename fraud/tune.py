@@ -7,6 +7,8 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import average_precision_score, brier_score_loss
 from catboost import CatBoostClassifier
 from fraud.real import COLS, metrics, threshold_on_validation, load_transactions, chronological_boundaries, dataset_sha256
@@ -19,7 +21,11 @@ def run(path):
     for leaves in (7,15,31):
         for lr in (.03,.1):
             candidates.append((f"hist_{leaves}_{lr}",HistGradientBoostingClassifier(max_iter=150,max_leaf_nodes=leaves,learning_rate=lr,class_weight="balanced",random_state=42,early_stopping=False)))
-    for depth in (4,6):
+    candidates.extend([
+        ("logistic_balanced", make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, class_weight="balanced"))),
+        ("logistic", make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))),
+    ])
+    for depth in (4,5,6):
         candidates.append((f"cat_{depth}",CatBoostClassifier(iterations=250,depth=depth,verbose=False,thread_count=2,random_seed=42,allow_writing_files=False)))
     scores={}
     best=None
@@ -38,7 +44,7 @@ def run(path):
     def calibrated(X): return calibrator.predict_proba(logits(model.predict_proba(X)[:,1]))[:,1]
     t=threshold_on_validation(y[c:d],calibrated(x.iloc[c:d]))
     raw=model.predict_proba(x.iloc[d:])[:,1]; p=calibrated(x.iloc[d:])
-    report={"dataset_sha256":dataset_sha256(path),"selected":name,"selection_metric":"validation average precision","candidates":scores,
+    report={"dataset_sha256":dataset_sha256(path),"selected":name,"selection_metric":"validation average precision", "selection_policy":"Select on development only; calibration and threshold use disjoint later periods","candidates":scores,
             "splits":[{"size":len(z),"positives":int(z.sum())} for z in (y[:a],y[a:b],y[b:c],y[c:d],y[d:])],
             "threshold":t,"test":metrics(y[d:],p,t),"raw_brier":float(brier_score_loss(y[d:],raw)),
             "calibrated_brier":float(brier_score_loss(y[d:],p))}
