@@ -71,7 +71,7 @@ python -m fraud.drift
 python -m fraud.api
 ```
 
-The tuning pipeline uses five chronological periods (50/10/10/10/20): fit, hyperparameter selection, calibration, threshold selection and test. Eight candidate configurations were compared; CatBoost depth 4 was selected by development AP. Test AP is 0.729, recall 78.7%, cost 202 (59 true alerts, 42 false alerts). Calibration slightly worsened Brier score; no improvement is claimed. The held-out test period was also used in the earlier baseline comparison, so these results are exploratory, not a fresh final independent evaluation.
+The tuning pipeline uses five chronological periods (50/10/10/10/20): fit, hyperparameter selection, calibration, threshold selection and test. The published benchmark compared eight candidate configurations and selected CatBoost depth 4 by development AP. The experimental branch additionally evaluates standardized logistic regression (balanced and unweighted) and CatBoost depth 5. Rerun training before claiming any change in performance. Test AP is 0.729, recall 78.7%, cost 202 (59 true alerts, 42 false alerts). Calibration slightly worsened Brier score; no improvement is claimed. The held-out test period was also used in the earlier baseline comparison, so these results are exploratory, not a fresh final independent evaluation.
 
 - [Tuning report](results/tuned.json)
 - [SHAP global importance](results/shap.json) (development sample, raw logit units)
