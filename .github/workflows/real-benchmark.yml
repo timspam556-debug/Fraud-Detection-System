@@ -1,4 +1,4 @@
-name: Real-data benchmark (manual)
+name: Real-data benchmark
 
 on:
   workflow_dispatch:
