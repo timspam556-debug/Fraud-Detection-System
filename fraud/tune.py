@@ -48,17 +48,30 @@ def run(path):
     # Keep both raw and calibrated predictions in the report for transparent comparison.
     calibrator=candidate_calibrator
     def calibrated(X): return calibrator.predict_proba(logits(model.predict_proba(X)[:,1]))[:,1]
-    t=threshold_on_validation(y[c:d],calibrated(x.iloc[c:d]))
-    raw=model.predict_proba(x.iloc[d:])[:,1]; p=calibrated(x.iloc[d:])
+    threshold_raw=model.predict_proba(x.iloc[c:d])[:,1]
+    threshold_calibrated=calibrated(x.iloc[c:d])
+    raw_threshold=threshold_on_validation(y[c:d],threshold_raw)
+    calibrated_threshold=threshold_on_validation(y[c:d],threshold_calibrated)
+    from fraud.train import cost
+    raw_validation_cost=cost(y[c:d],threshold_raw,raw_threshold)
+    calibrated_validation_cost=cost(y[c:d],threshold_calibrated,calibrated_threshold)
+    use_calibration=bool(calibrated_validation_cost < raw_validation_cost)
+    t=calibrated_threshold if use_calibration else raw_threshold
+    raw=model.predict_proba(x.iloc[d:])[:,1]
+    calibrated_test=calibrated(x.iloc[d:])
+    p=calibrated_test if use_calibration else raw
     report={"dataset_sha256":dataset_sha256(path),"selected":name,"selection_metric":"validation average precision", "selection_policy":"Select on development only; calibration and threshold use disjoint later periods","candidates":scores,
             "splits":[{"size":len(z),"positives":int(z.sum())} for z in (y[:a],y[a:b],y[b:c],y[c:d],y[d:])],
-            "threshold":t,"test":metrics(y[d:],p,t),"raw_brier":float(brier_score_loss(y[d:],raw)),
-            "calibrated_brier":float(brier_score_loss(y[d:],p)),
+            "threshold":t,"decision_calibrated":use_calibration,
+            "threshold_validation_raw_cost":float(raw_validation_cost),
+            "threshold_validation_calibrated_cost":float(calibrated_validation_cost),
+            "test":metrics(y[d:],p,t),"raw_brier":float(brier_score_loss(y[d:],raw)),
+            "calibrated_brier":float(brier_score_loss(y[d:],calibrated_test)),
             "calibration_fit_brier_raw":float(brier_score_loss(y[b:c],calibration_raw)),
             "calibration_fit_brier_calibrated":float(brier_score_loss(y[b:c],calibrated_calibration))}
     Path("artifacts").mkdir(exist_ok=True)
     Path("results").mkdir(exist_ok=True)
-    joblib.dump({"model":model,"calibrator":calibrator,"threshold":t,"columns":COLS,"dataset_sha256":report["dataset_sha256"]}, "artifacts/model.joblib")
+    joblib.dump({"model":model,"calibrator":calibrator if use_calibration else None,"threshold":t,"columns":COLS,"dataset_sha256":report["dataset_sha256"]}, "artifacts/model.joblib")
     report["artifact_sha256"]=dataset_sha256("artifacts/model.joblib")
     Path("results/tuned.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
