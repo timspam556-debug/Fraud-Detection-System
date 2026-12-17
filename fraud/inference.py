@@ -22,7 +22,7 @@ class Scorer:
         if row["Amount"]<0 or row["Time"]<0: raise ValueError("negative time or amount")
         x=pd.DataFrame([[row[c] for c in self.columns]],columns=self.columns)
         p=np.clip(self.model.predict_proba(x)[:,1],1e-7,1-1e-7)
-        risk=float(self.calibrator.predict_proba(np.log(p/(1-p)).reshape(-1,1))[0,1])
+        risk=float(p[0] if self.calibrator is None else self.calibrator.predict_proba(np.log(p/(1-p)).reshape(-1,1))[0,1])
         if not math.isfinite(risk) or not 0 <= risk <= 1:
             raise RuntimeError("invalid model output")
         return {"risk":risk,"flag":risk>=self.threshold,"threshold":self.threshold}
