@@ -3,7 +3,7 @@ name: Real-data benchmark
 on:
   workflow_dispatch:
   push:
-    branches: [improve/chronological-model-selection]
+    branches: [main, improve/chronological-model-selection]
     paths:
       - 'fraud/tune.py'
       - '.github/workflows/real-benchmark.yml'
