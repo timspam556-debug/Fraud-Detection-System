@@ -19,5 +19,9 @@ class InferenceTests(unittest.TestCase):
             joblib.dump(dict(model=model,calibrator=calibrator,threshold=.5,columns=COLS),path)
             scorer=Scorer(path)
             self.assertLess(scorer.predict(dict.fromkeys(COLS,0))["risk"],scorer.predict(dict.fromkeys(COLS,3))["risk"])
+            joblib.dump(dict(model=model,calibrator=None,threshold=.5,columns=COLS),path)
+            raw_scorer=Scorer(path)
+            raw_score=raw_scorer.predict(dict.fromkeys(COLS,0))
+            self.assertAlmostEqual(raw_score["risk"],float(model.predict_proba(pd.DataFrame([[0]*30],columns=COLS))[0,1]))
             for row in ({},dict.fromkeys(COLS,float("nan")),dict.fromkeys(COLS,-1)):
                 with self.assertRaises(ValueError): scorer.predict(row)
