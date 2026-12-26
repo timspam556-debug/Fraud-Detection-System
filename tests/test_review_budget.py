@@ -19,3 +19,17 @@ class BudgetTests(unittest.TestCase):
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError):
             review_budgets([0],[1],[float("nan")],.5)
+
+    def test_invalid_capacity_and_threshold(self):
+        for threshold in (float("nan"), float("inf"), "0.5"):
+            with self.subTest(threshold=threshold), self.assertRaises(ValueError):
+                review_budgets([0],[1],[.5],threshold)
+        for capacity in (-1, 1.5, 1.0, True):
+            with self.subTest(capacity=capacity), self.assertRaises(ValueError):
+                review_budgets([0],[1],[.5],.5,budgets=(capacity,))
+        for interval in (0,-1,float("nan"),float("inf"),True):
+            with self.subTest(interval=interval), self.assertRaises(ValueError):
+                review_budgets([0],[1],[.5],.5,interval_seconds=interval)
+        result=review_budgets([0],[1],[.5],1.00001,budgets=(0,))
+        self.assertEqual(result["uncapped_threshold"]["alerts"],0)
+        self.assertEqual(result["budgets"]["0"]["top_k"]["alerts"],0)

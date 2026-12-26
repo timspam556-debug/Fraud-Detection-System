@@ -1,4 +1,5 @@
 """Offline look-ahead review-capacity simulation, not an online alert queue."""
+from numbers import Integral, Real
 import numpy as np
 
 
@@ -16,8 +17,13 @@ def review_budgets(times, y, scores, threshold, budgets=(5,20,50),
     times=np.asarray(times); y=np.asarray(y); scores=np.asarray(scores)
     if times.shape!=y.shape or scores.shape!=y.shape or y.ndim!=1:
         raise ValueError("one-dimensional aligned arrays required")
-    if interval_seconds<=0 or any(k<0 for k in budgets):
-        raise ValueError("invalid capacity")
+    if not isinstance(threshold, Real) or not np.isfinite(threshold):
+        raise ValueError("threshold must be finite")
+    if (not isinstance(interval_seconds, Real) or isinstance(interval_seconds, bool)
+            or not np.isfinite(interval_seconds) or interval_seconds <= 0):
+        raise ValueError("interval must be finite and positive")
+    if any(not isinstance(k, Integral) or isinstance(k, bool) or k < 0 for k in budgets):
+        raise ValueError("capacities must be nonnegative integers")
     if not np.isfinite(times).all() or not np.isfinite(scores).all() or not np.isin(y,[0,1]).all():
         raise ValueError("invalid review inputs")
     buckets=np.floor(times/interval_seconds)
