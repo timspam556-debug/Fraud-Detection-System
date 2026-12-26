@@ -8,6 +8,9 @@ a fresh test set. Fixed row-fraction test windows are 60–70%, 70–80% and
 Each rolling fold has five chronological stages: model fit, development
 selection by AP, calibration, threshold selection and test. The next fold may
 reuse earlier outcomes as past data, but its test interval does not overlap.
+The anonymized upstream PCA features V1–V28 were supplied already transformed;
+we do not know the original PCA fitting period. Only local preprocessing and
+model fitting are verified past-only, not the upstream feature provenance.
 Empty or single-class stages fail explicitly rather than silently dropping a
 fold. The split and label counts are logged in the aggregate report.
 
@@ -64,7 +67,7 @@ repeat or independent future dataset is claimed.
 In all three development stages the unweighted model produced almost entirely
 saturated predictions, with only 16, 10 and 5 distinct scores, respectively.
 Balanced class weights were selected on development AP in every fold; the
-positive training counts were 204, 241 and 269. Balanced variants produced
+positive training counts were 204, 241 and 269. The `weight_policy` diagnostic is for LightGBM's direct estimator; logistic's weighting is identified by its candidate name (the estimator is nested in a pipeline). Balanced variants produced
 26,840, 26,553 and 26,870 distinct development scores, respectively, and
 development AP rose from 0.2298 to 0.7834, 0.1453 to 0.7682 and 0.1860 to
 0.7080. This supports investigating class imbalance and score saturation as
@@ -77,7 +80,11 @@ production.
 
 Each fold begins a new budget simulation, including its partial boundary
 buckets; aggregate totals below sum fold-level outcomes, not a continuous
-one-hour production queue. There are 132 positive labels across the three
+one-hour production queue. Observed folds had 17 fold-buckets but only 15
+unique elapsed-hour buckets, because hours 36 and 40 span fold boundaries.
+Thus cap 5 allows up to 85 reviews over the fold simulations, rather than a
+continuous global cap of 75; the aggregated comparison cannot be used to
+claim a global review-capacity guarantee. There are 132 positive labels across the three
 nonoverlapping folds. Capped threshold may leave capacity unused.
 
 | Model | Cap per hour/fold | Policy | TP | FP | Recall | Cost 10:1 |
