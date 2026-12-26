@@ -1,5 +1,7 @@
 # Rolling-origin validation and manual review capacity
 
+Dataset: [ULB/Worldline credit card fraud](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), licensed as Open Database / Database Contents; raw data stays local. The existing public benchmark workflow retrieves the same CSV from TensorFlow storage. The report stores a SHA-256 digest.
+
 This protocol is a **retrospective reanalysis** of the same ULB dataset, not
 a fresh test set. Fixed row-fraction test windows are 60–70%, 70–80% and
 80–100%; all boundaries move left to keep identical timestamps together.

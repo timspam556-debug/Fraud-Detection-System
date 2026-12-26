@@ -1,6 +1,7 @@
 """Retrospective rolling-origin experiments; only aggregate metrics are saved."""
 import argparse
 import json
+import importlib.metadata
 import platform
 from pathlib import Path
 import numpy as np
@@ -130,6 +131,11 @@ def run(path, families=None, budget_callback=None):
     if budget_callback is not None:
         from fraud.review_budget import compare_policy_costs
         report["retrospective_policy_comparison"]=compare_policy_costs(report["windows"])
+    if "catboost" in families:
+        report["catboost"]=importlib.metadata.version("catboost")
+    if "lightgbm" in families:
+        report["lightgbm"]=importlib.metadata.version("lightgbm")
+    report["thread_configuration"]={"catboost":2,"lightgbm":2}
     return report
 
 
