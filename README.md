@@ -25,6 +25,12 @@ The tuned CatBoost model detects 59 of 75 fraud labels in a chronological holdou
 
 ![Aggregate experiment dashboard preview](docs/assets/dashboard-preview.svg)
 
+## Engineering highlights
+
+- **Chronological model selection without future-aware local fitting.** Random splits can leak later patterns into training. The [rolling evaluator](fraud/rolling.py) instead separates fit, development, calibration, threshold selection and test, keeping equal timestamps together. Three retrospective test windows contain 24, 33 and 75 fraud labels; the previously examined two-day dataset and unknown upstream PCA fitting period limit generalization.
+- **Decision-cost optimization, not a fixed 0.5 cutoff.** The [threshold search](fraud/real.py) sorts scores once and scans cumulative true/false alerts by tied-score groups in O(n log n), including a no-alert policy. Calibration is learned on its own period and retained only if it lowers subsequent validation cost. In the [recorded experiments](docs/experiment-provenance.md), higher test AP (0.770 vs 0.729) came with worse illustrative decision cost (235 vs 202 at FN:FP = 10:1).
+- **Bounded analyst capacity as a separate policy.** The [offline review simulation](fraud/review_budget.py) compares a threshold with per-hour top-K and capped-threshold selection. Across the three retrospective folds, capped LightGBM at K=20 found 101 frauds with 42 false alerts (cost 352), while pure top-50 found 110 with 740 false alerts (cost 960). [Methodology](docs/retrospective-validation.md): bucket caps reset per fold, top-K requires look-ahead, and the costs are hypothetical, not an online queue or bank loss estimate.
+
 ## Quickstart (no dataset required)
 
 Python 3.12 is the tested runtime.
