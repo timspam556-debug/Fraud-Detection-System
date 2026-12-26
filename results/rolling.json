@@ -1,0 +1,2066 @@
+{
+  "data_scope": "retrospective; historical dataset previously examined",
+  "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "seed": 42,
+  "window_fractions": [
+    [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    [
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      1.0
+    ]
+  ],
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sklearn": "1.8.0",
+  "false_negative_cost": 10,
+  "false_positive_cost": 1,
+  "windows": [
+    {
+      "periods": {
+        "fit": {
+          "start": 0,
+          "stop_exclusive": 85439,
+          "start_time": 0.0,
+          "end_time_inclusive": 60775.0,
+          "rows": 85439,
+          "positives": 204
+        },
+        "development": {
+          "start": 85439,
+          "stop_exclusive": 113921,
+          "start_time": 60776.0,
+          "end_time_inclusive": 73260.0,
+          "rows": 28482,
+          "positives": 37
+        },
+        "calibration": {
+          "start": 113921,
+          "stop_exclusive": 142403,
+          "start_time": 73261.0,
+          "end_time_inclusive": 84691.0,
+          "rows": 28482,
+          "positives": 28
+        },
+        "threshold": {
+          "start": 142403,
+          "stop_exclusive": 170882,
+          "start_time": 84692.0,
+          "end_time_inclusive": 120395.0,
+          "rows": 28479,
+          "positives": 91
+        },
+        "test": {
+          "start": 170882,
+          "stop_exclusive": 199364,
+          "start_time": 120396.0,
+          "end_time_inclusive": 132928.0,
+          "rows": 28482,
+          "positives": 24
+        }
+      },
+      "models": {
+        "logistic": {
+          "selected": "None",
+          "development_ap": {
+            "None": 0.6837695266729972,
+            "balanced": 0.6783884993844354
+          },
+          "diagnostics": {
+            "None": {
+              "development": {
+                "count": 28482,
+                "unique": 28342,
+                "near_zero": 90,
+                "near_one": 0,
+                "quantiles": [
+                  5.9636054574717625e-09,
+                  6.839916560648851e-06,
+                  0.0004283613677792804,
+                  0.01287309373737303,
+                  0.9999323693075688
+                ]
+              },
+              "fit_positives": 204,
+              "fit_negatives": 85235,
+              "weight_policy": null
+            },
+            "balanced": {
+              "development": {
+                "count": 28482,
+                "unique": 28342,
+                "near_zero": 866,
+                "near_one": 16,
+                "quantiles": [
+                  6.746458826743515e-20,
+                  1.0954347123708153e-08,
+                  0.03438257126436575,
+                  0.8306070767326014,
+                  0.9999999999955107
+                ]
+              },
+              "fit_positives": 204,
+              "fit_negatives": 85235,
+              "weight_policy": null
+            }
+          },
+          "refit_positives": 241,
+          "refit_negatives": 113680,
+          "threshold": 0.3331129785231358,
+          "calibrated": false,
+          "validation_raw_cost": 256.0,
+          "validation_calibrated_cost": 256.0,
+          "test_scores": {
+            "count": 28482,
+            "unique": 28406,
+            "near_zero": 69,
+            "near_one": 0,
+            "quantiles": [
+              2.6142061182205694e-09,
+              1.1343688401995608e-05,
+              0.0005136291443423179,
+              0.054204252346979,
+              0.9995512841928396
+            ]
+          },
+          "test": {
+            "average_precision": 0.4751941754230614,
+            "roc_auc": 0.9500623726192986,
+            "precision": 0.40540540540540543,
+            "recall": 0.625,
+            "alerts": 37,
+            "cost": 112.0,
+            "confusion": [
+              [
+                28436,
+                22
+              ],
+              [
+                9,
+                15
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 4,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 37,
+              "tp": 15,
+              "fp": 22,
+              "fn": 9,
+              "recall": 0.625,
+              "costs": {
+                "1": 31,
+                "5": 67,
+                "10": 112,
+                "20": 202
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 18,
+                  "tp": 8,
+                  "fp": 10,
+                  "fn": 16,
+                  "recall": 0.3333333333333333,
+                  "costs": {
+                    "1": 26,
+                    "5": 90,
+                    "10": 170,
+                    "20": 330
+                  }
+                },
+                "top_k": {
+                  "alerts": 20,
+                  "tp": 8,
+                  "fp": 12,
+                  "fn": 16,
+                  "recall": 0.3333333333333333,
+                  "costs": {
+                    "1": 28,
+                    "5": 92,
+                    "10": 172,
+                    "20": 332
+                  }
+                },
+                "maximum_reviews": 20
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 37,
+                  "tp": 15,
+                  "fp": 22,
+                  "fn": 9,
+                  "recall": 0.625,
+                  "costs": {
+                    "1": 31,
+                    "5": 67,
+                    "10": 112,
+                    "20": 202
+                  }
+                },
+                "top_k": {
+                  "alerts": 80,
+                  "tp": 16,
+                  "fp": 64,
+                  "fn": 8,
+                  "recall": 0.6666666666666666,
+                  "costs": {
+                    "1": 72,
+                    "5": 104,
+                    "10": 144,
+                    "20": 224
+                  }
+                },
+                "maximum_reviews": 80
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 37,
+                  "tp": 15,
+                  "fp": 22,
+                  "fn": 9,
+                  "recall": 0.625,
+                  "costs": {
+                    "1": 31,
+                    "5": 67,
+                    "10": 112,
+                    "20": 202
+                  }
+                },
+                "top_k": {
+                  "alerts": 200,
+                  "tp": 18,
+                  "fp": 182,
+                  "fn": 6,
+                  "recall": 0.75,
+                  "costs": {
+                    "1": 188,
+                    "5": 212,
+                    "10": 242,
+                    "20": 302
+                  }
+                },
+                "maximum_reviews": 200
+              }
+            }
+          }
+        },
+        "catboost": {
+          "selected": "depth_4_iter_250",
+          "development_ap": {
+            "depth_4_iter_250": 0.7857063505239202,
+            "depth_5_iter_300": 0.7828890069020131
+          },
+          "diagnostics": {
+            "depth_4_iter_250": {
+              "development": {
+                "count": 28482,
+                "unique": 26973,
+                "near_zero": 4292,
+                "near_one": 0,
+                "quantiles": [
+                  2.004248197057926e-09,
+                  1.4761378753772096e-07,
+                  5.441028357456841e-06,
+                  0.0006912598966848721,
+                  0.9999927310105516
+                ]
+              },
+              "fit_positives": 204,
+              "fit_negatives": 85235,
+              "weight_policy": null
+            },
+            "depth_5_iter_300": {
+              "development": {
+                "count": 28482,
+                "unique": 27474,
+                "near_zero": 7954,
+                "near_one": 0,
+                "quantiles": [
+                  3.4193279730448658e-09,
+                  5.49348898180146e-08,
+                  2.94189483351648e-06,
+                  0.0005329424708906698,
+                  0.9999730289998446
+                ]
+              },
+              "fit_positives": 204,
+              "fit_negatives": 85235,
+              "weight_policy": null
+            }
+          },
+          "refit_positives": 241,
+          "refit_negatives": 113680,
+          "threshold": 0.11793830832205279,
+          "calibrated": false,
+          "validation_raw_cost": 159.0,
+          "validation_calibrated_cost": 159.0,
+          "test_scores": {
+            "count": 28482,
+            "unique": 27545,
+            "near_zero": 3913,
+            "near_one": 0,
+            "quantiles": [
+              9.747858290048715e-09,
+              8.989072428420324e-08,
+              6.750382848574642e-06,
+              0.001894545532348371,
+              0.9999543654003081
+            ]
+          },
+          "test": {
+            "average_precision": 0.5411512937974984,
+            "roc_auc": 0.9351456532433762,
+            "precision": 0.3695652173913043,
+            "recall": 0.7083333333333334,
+            "alerts": 46,
+            "cost": 99.0,
+            "confusion": [
+              [
+                28429,
+                29
+              ],
+              [
+                7,
+                17
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 4,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 46,
+              "tp": 17,
+              "fp": 29,
+              "fn": 7,
+              "recall": 0.7083333333333334,
+              "costs": {
+                "1": 36,
+                "5": 64,
+                "10": 99,
+                "20": 169
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 19,
+                  "tp": 11,
+                  "fp": 8,
+                  "fn": 13,
+                  "recall": 0.4583333333333333,
+                  "costs": {
+                    "1": 21,
+                    "5": 73,
+                    "10": 138,
+                    "20": 268
+                  }
+                },
+                "top_k": {
+                  "alerts": 20,
+                  "tp": 11,
+                  "fp": 9,
+                  "fn": 13,
+                  "recall": 0.4583333333333333,
+                  "costs": {
+                    "1": 22,
+                    "5": 74,
+                    "10": 139,
+                    "20": 269
+                  }
+                },
+                "maximum_reviews": 20
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 45,
+                  "tp": 17,
+                  "fp": 28,
+                  "fn": 7,
+                  "recall": 0.7083333333333334,
+                  "costs": {
+                    "1": 35,
+                    "5": 63,
+                    "10": 98,
+                    "20": 168
+                  }
+                },
+                "top_k": {
+                  "alerts": 80,
+                  "tp": 17,
+                  "fp": 63,
+                  "fn": 7,
+                  "recall": 0.7083333333333334,
+                  "costs": {
+                    "1": 70,
+                    "5": 98,
+                    "10": 133,
+                    "20": 203
+                  }
+                },
+                "maximum_reviews": 80
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 46,
+                  "tp": 17,
+                  "fp": 29,
+                  "fn": 7,
+                  "recall": 0.7083333333333334,
+                  "costs": {
+                    "1": 36,
+                    "5": 64,
+                    "10": 99,
+                    "20": 169
+                  }
+                },
+                "top_k": {
+                  "alerts": 200,
+                  "tp": 17,
+                  "fp": 183,
+                  "fn": 7,
+                  "recall": 0.7083333333333334,
+                  "costs": {
+                    "1": 190,
+                    "5": 218,
+                    "10": 253,
+                    "20": 323
+                  }
+                },
+                "maximum_reviews": 200
+              }
+            }
+          }
+        },
+        "lightgbm": {
+          "selected": "balanced",
+          "development_ap": {
+            "None": 0.22981256451931434,
+            "balanced": 0.7833798918405821
+          },
+          "diagnostics": {
+            "None": {
+              "development": {
+                "count": 28482,
+                "unique": 16,
+                "near_zero": 28464,
+                "near_one": 18,
+                "quantiles": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "fit_positives": 204,
+              "fit_negatives": 85235,
+              "weight_policy": null
+            },
+            "balanced": {
+              "development": {
+                "count": 28482,
+                "unique": 26840,
+                "near_zero": 24128,
+                "near_one": 6,
+                "quantiles": [
+                  1.0218297315956527e-09,
+                  9.813856385096356e-09,
+                  1.3851446195502882e-07,
+                  3.3564667986465254e-05,
+                  0.9999998931152355
+                ]
+              },
+              "fit_positives": 204,
+              "fit_negatives": 85235,
+              "weight_policy": "balanced",
+              "fit_balanced_class_weights": {
+                "positive": 209.4093137254902,
+                "negative": 0.5011966914999707
+              }
+            }
+          },
+          "refit_positives": 241,
+          "refit_negatives": 113680,
+          "threshold": 0.48142166698034466,
+          "calibrated": false,
+          "validation_raw_cost": 137.0,
+          "validation_calibrated_cost": 137.0,
+          "test_scores": {
+            "count": 28482,
+            "unique": 27462,
+            "near_zero": 11803,
+            "near_one": 1,
+            "quantiles": [
+              3.191074140094734e-14,
+              2.0744525924444713e-08,
+              1.6624971538293549e-06,
+              0.0018341308655032843,
+              0.999999239537433
+            ]
+          },
+          "test": {
+            "average_precision": 0.6587586563346103,
+            "roc_auc": 0.968015730784548,
+            "precision": 0.5483870967741935,
+            "recall": 0.7083333333333334,
+            "alerts": 31,
+            "cost": 84.0,
+            "confusion": [
+              [
+                28444,
+                14
+              ],
+              [
+                7,
+                17
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 4,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 31,
+              "tp": 17,
+              "fp": 14,
+              "fn": 7,
+              "recall": 0.7083333333333334,
+              "costs": {
+                "1": 21,
+                "5": 49,
+                "10": 84,
+                "20": 154
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 17,
+                  "tp": 13,
+                  "fp": 4,
+                  "fn": 11,
+                  "recall": 0.5416666666666666,
+                  "costs": {
+                    "1": 15,
+                    "5": 59,
+                    "10": 114,
+                    "20": 224
+                  }
+                },
+                "top_k": {
+                  "alerts": 20,
+                  "tp": 13,
+                  "fp": 7,
+                  "fn": 11,
+                  "recall": 0.5416666666666666,
+                  "costs": {
+                    "1": 18,
+                    "5": 62,
+                    "10": 117,
+                    "20": 227
+                  }
+                },
+                "maximum_reviews": 20
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 31,
+                  "tp": 17,
+                  "fp": 14,
+                  "fn": 7,
+                  "recall": 0.7083333333333334,
+                  "costs": {
+                    "1": 21,
+                    "5": 49,
+                    "10": 84,
+                    "20": 154
+                  }
+                },
+                "top_k": {
+                  "alerts": 80,
+                  "tp": 18,
+                  "fp": 62,
+                  "fn": 6,
+                  "recall": 0.75,
+                  "costs": {
+                    "1": 68,
+                    "5": 92,
+                    "10": 122,
+                    "20": 182
+                  }
+                },
+                "maximum_reviews": 80
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 31,
+                  "tp": 17,
+                  "fp": 14,
+                  "fn": 7,
+                  "recall": 0.7083333333333334,
+                  "costs": {
+                    "1": 21,
+                    "5": 49,
+                    "10": 84,
+                    "20": 154
+                  }
+                },
+                "top_k": {
+                  "alerts": 200,
+                  "tp": 18,
+                  "fp": 182,
+                  "fn": 6,
+                  "recall": 0.75,
+                  "costs": {
+                    "1": 188,
+                    "5": 212,
+                    "10": 242,
+                    "20": 302
+                  }
+                },
+                "maximum_reviews": 200
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "periods": {
+        "fit": {
+          "start": 0,
+          "stop_exclusive": 113921,
+          "start_time": 0.0,
+          "end_time_inclusive": 73260.0,
+          "rows": 113921,
+          "positives": 241
+        },
+        "development": {
+          "start": 113921,
+          "stop_exclusive": 142403,
+          "start_time": 73261.0,
+          "end_time_inclusive": 84691.0,
+          "rows": 28482,
+          "positives": 28
+        },
+        "calibration": {
+          "start": 142403,
+          "stop_exclusive": 170882,
+          "start_time": 84692.0,
+          "end_time_inclusive": 120395.0,
+          "rows": 28479,
+          "positives": 91
+        },
+        "threshold": {
+          "start": 170882,
+          "stop_exclusive": 199364,
+          "start_time": 120396.0,
+          "end_time_inclusive": 132928.0,
+          "rows": 28482,
+          "positives": 24
+        },
+        "test": {
+          "start": 199364,
+          "stop_exclusive": 227845,
+          "start_time": 132929.0,
+          "end_time_inclusive": 145247.0,
+          "rows": 28481,
+          "positives": 33
+        }
+      },
+      "models": {
+        "logistic": {
+          "selected": "balanced",
+          "development_ap": {
+            "None": 0.6159568788491894,
+            "balanced": 0.7336762795595858
+          },
+          "diagnostics": {
+            "None": {
+              "development": {
+                "count": 28482,
+                "unique": 28396,
+                "near_zero": 115,
+                "near_one": 1,
+                "quantiles": [
+                  1.3208843269169162e-09,
+                  6.550950456974971e-06,
+                  0.00031017425111559075,
+                  0.014784008172477287,
+                  0.9999997789607662
+                ]
+              },
+              "fit_positives": 241,
+              "fit_negatives": 113680,
+              "weight_policy": null
+            },
+            "balanced": {
+              "development": {
+                "count": 28482,
+                "unique": 28395,
+                "near_zero": 1632,
+                "near_one": 16,
+                "quantiles": [
+                  2.179549668900804e-15,
+                  4.275901478814586e-08,
+                  0.07044101715514664,
+                  0.8957879957552872,
+                  1.0
+                ]
+              },
+              "fit_positives": 241,
+              "fit_negatives": 113680,
+              "weight_policy": null
+            }
+          },
+          "refit_positives": 269,
+          "refit_negatives": 142134,
+          "threshold": 0.9990961122340527,
+          "calibrated": false,
+          "validation_raw_cost": 95.0,
+          "validation_calibrated_cost": 95.0,
+          "test_scores": {
+            "count": 28481,
+            "unique": 28357,
+            "near_zero": 1802,
+            "near_one": 24,
+            "quantiles": [
+              8.953066866739703e-28,
+              6.756258525452315e-09,
+              0.028662121399090114,
+              0.9491244871928415,
+              0.9999999999999709
+            ]
+          },
+          "test": {
+            "average_precision": 0.8041837272411108,
+            "roc_auc": 0.9363708797763916,
+            "precision": 0.54,
+            "recall": 0.8181818181818182,
+            "alerts": 50,
+            "cost": 83.0,
+            "confusion": [
+              [
+                28425,
+                23
+              ],
+              [
+                6,
+                27
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 5,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 50,
+              "tp": 27,
+              "fp": 23,
+              "fn": 6,
+              "recall": 0.8181818181818182,
+              "costs": {
+                "1": 29,
+                "5": 53,
+                "10": 83,
+                "20": 143
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 22,
+                  "tp": 18,
+                  "fp": 4,
+                  "fn": 15,
+                  "recall": 0.5454545454545454,
+                  "costs": {
+                    "1": 19,
+                    "5": 79,
+                    "10": 154,
+                    "20": 304
+                  }
+                },
+                "top_k": {
+                  "alerts": 25,
+                  "tp": 18,
+                  "fp": 7,
+                  "fn": 15,
+                  "recall": 0.5454545454545454,
+                  "costs": {
+                    "1": 22,
+                    "5": 82,
+                    "10": 157,
+                    "20": 307
+                  }
+                },
+                "maximum_reviews": 25
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 50,
+                  "tp": 27,
+                  "fp": 23,
+                  "fn": 6,
+                  "recall": 0.8181818181818182,
+                  "costs": {
+                    "1": 29,
+                    "5": 53,
+                    "10": 83,
+                    "20": 143
+                  }
+                },
+                "top_k": {
+                  "alerts": 100,
+                  "tp": 27,
+                  "fp": 73,
+                  "fn": 6,
+                  "recall": 0.8181818181818182,
+                  "costs": {
+                    "1": 79,
+                    "5": 103,
+                    "10": 133,
+                    "20": 193
+                  }
+                },
+                "maximum_reviews": 100
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 50,
+                  "tp": 27,
+                  "fp": 23,
+                  "fn": 6,
+                  "recall": 0.8181818181818182,
+                  "costs": {
+                    "1": 29,
+                    "5": 53,
+                    "10": 83,
+                    "20": 143
+                  }
+                },
+                "top_k": {
+                  "alerts": 250,
+                  "tp": 27,
+                  "fp": 223,
+                  "fn": 6,
+                  "recall": 0.8181818181818182,
+                  "costs": {
+                    "1": 229,
+                    "5": 253,
+                    "10": 283,
+                    "20": 343
+                  }
+                },
+                "maximum_reviews": 250
+              }
+            }
+          }
+        },
+        "catboost": {
+          "selected": "depth_4_iter_250",
+          "development_ap": {
+            "depth_4_iter_250": 0.8055540087244166,
+            "depth_5_iter_300": 0.7678956415732436
+          },
+          "diagnostics": {
+            "depth_4_iter_250": {
+              "development": {
+                "count": 28482,
+                "unique": 26863,
+                "near_zero": 4115,
+                "near_one": 0,
+                "quantiles": [
+                  8.257987958819676e-10,
+                  5.841227441971273e-08,
+                  6.3095833465531846e-06,
+                  0.0005889634271825641,
+                  0.9999534559637258
+                ]
+              },
+              "fit_positives": 241,
+              "fit_negatives": 113680,
+              "weight_policy": null
+            },
+            "depth_5_iter_300": {
+              "development": {
+                "count": 28482,
+                "unique": 27166,
+                "near_zero": 6897,
+                "near_one": 0,
+                "quantiles": [
+                  1.0275911886180598e-09,
+                  2.758473478982243e-08,
+                  3.6855354666478195e-06,
+                  0.0004458120608801917,
+                  0.9999494385217705
+                ]
+              },
+              "fit_positives": 241,
+              "fit_negatives": 113680,
+              "weight_policy": null
+            }
+          },
+          "refit_positives": 269,
+          "refit_negatives": 142134,
+          "threshold": 0.7257505337790525,
+          "calibrated": false,
+          "validation_raw_cost": 88.0,
+          "validation_calibrated_cost": 88.0,
+          "test_scores": {
+            "count": 28481,
+            "unique": 27463,
+            "near_zero": 4657,
+            "near_one": 0,
+            "quantiles": [
+              2.7231416302447865e-09,
+              6.453668135089531e-08,
+              6.086684442360564e-06,
+              0.0018808977538132667,
+              0.9999790859452995
+            ]
+          },
+          "test": {
+            "average_precision": 0.7905356209019168,
+            "roc_auc": 0.9753692010089647,
+            "precision": 0.7428571428571429,
+            "recall": 0.7878787878787878,
+            "alerts": 35,
+            "cost": 79.0,
+            "confusion": [
+              [
+                28439,
+                9
+              ],
+              [
+                7,
+                26
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 5,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 35,
+              "tp": 26,
+              "fp": 9,
+              "fn": 7,
+              "recall": 0.7878787878787878,
+              "costs": {
+                "1": 16,
+                "5": 44,
+                "10": 79,
+                "20": 149
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 19,
+                  "tp": 17,
+                  "fp": 2,
+                  "fn": 16,
+                  "recall": 0.5151515151515151,
+                  "costs": {
+                    "1": 18,
+                    "5": 82,
+                    "10": 162,
+                    "20": 322
+                  }
+                },
+                "top_k": {
+                  "alerts": 25,
+                  "tp": 17,
+                  "fp": 8,
+                  "fn": 16,
+                  "recall": 0.5151515151515151,
+                  "costs": {
+                    "1": 24,
+                    "5": 88,
+                    "10": 168,
+                    "20": 328
+                  }
+                },
+                "maximum_reviews": 25
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 35,
+                  "tp": 26,
+                  "fp": 9,
+                  "fn": 7,
+                  "recall": 0.7878787878787878,
+                  "costs": {
+                    "1": 16,
+                    "5": 44,
+                    "10": 79,
+                    "20": 149
+                  }
+                },
+                "top_k": {
+                  "alerts": 100,
+                  "tp": 27,
+                  "fp": 73,
+                  "fn": 6,
+                  "recall": 0.8181818181818182,
+                  "costs": {
+                    "1": 79,
+                    "5": 103,
+                    "10": 133,
+                    "20": 193
+                  }
+                },
+                "maximum_reviews": 100
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 35,
+                  "tp": 26,
+                  "fp": 9,
+                  "fn": 7,
+                  "recall": 0.7878787878787878,
+                  "costs": {
+                    "1": 16,
+                    "5": 44,
+                    "10": 79,
+                    "20": 149
+                  }
+                },
+                "top_k": {
+                  "alerts": 250,
+                  "tp": 29,
+                  "fp": 221,
+                  "fn": 4,
+                  "recall": 0.8787878787878788,
+                  "costs": {
+                    "1": 225,
+                    "5": 241,
+                    "10": 261,
+                    "20": 301
+                  }
+                },
+                "maximum_reviews": 250
+              }
+            }
+          }
+        },
+        "lightgbm": {
+          "selected": "balanced",
+          "development_ap": {
+            "None": 0.14530994512825143,
+            "balanced": 0.7681819552766174
+          },
+          "diagnostics": {
+            "None": {
+              "development": {
+                "count": 28482,
+                "unique": 10,
+                "near_zero": 28461,
+                "near_one": 20,
+                "quantiles": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "fit_positives": 241,
+              "fit_negatives": 113680,
+              "weight_policy": null
+            },
+            "balanced": {
+              "development": {
+                "count": 28482,
+                "unique": 26553,
+                "near_zero": 14627,
+                "near_one": 1,
+                "quantiles": [
+                  4.1091762802865303e-14,
+                  1.9117566649500917e-08,
+                  9.284521939334631e-07,
+                  0.00034415768129787455,
+                  0.9999990027535379
+                ]
+              },
+              "fit_positives": 241,
+              "fit_negatives": 113680,
+              "weight_policy": "balanced",
+              "fit_balanced_class_weights": {
+                "positive": 236.350622406639,
+                "negative": 0.5010599929627023
+              }
+            }
+          },
+          "refit_positives": 269,
+          "refit_negatives": 142134,
+          "threshold": 0.9314529906142365,
+          "calibrated": false,
+          "validation_raw_cost": 77.0,
+          "validation_calibrated_cost": 77.0,
+          "test_scores": {
+            "count": 28481,
+            "unique": 27312,
+            "near_zero": 10902,
+            "near_one": 1,
+            "quantiles": [
+              1.3253904721268914e-33,
+              4.0717402006982426e-08,
+              1.9558760041080212e-06,
+              0.002082992410430097,
+              0.9999990376365206
+            ]
+          },
+          "test": {
+            "average_precision": 0.8055191222794628,
+            "roc_auc": 0.9376001295292634,
+            "precision": 0.7878787878787878,
+            "recall": 0.7878787878787878,
+            "alerts": 33,
+            "cost": 77.0,
+            "confusion": [
+              [
+                28441,
+                7
+              ],
+              [
+                7,
+                26
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 5,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 33,
+              "tp": 26,
+              "fp": 7,
+              "fn": 7,
+              "recall": 0.7878787878787878,
+              "costs": {
+                "1": 14,
+                "5": 42,
+                "10": 77,
+                "20": 147
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 19,
+                  "tp": 18,
+                  "fp": 1,
+                  "fn": 15,
+                  "recall": 0.5454545454545454,
+                  "costs": {
+                    "1": 16,
+                    "5": 76,
+                    "10": 151,
+                    "20": 301
+                  }
+                },
+                "top_k": {
+                  "alerts": 25,
+                  "tp": 18,
+                  "fp": 7,
+                  "fn": 15,
+                  "recall": 0.5454545454545454,
+                  "costs": {
+                    "1": 22,
+                    "5": 82,
+                    "10": 157,
+                    "20": 307
+                  }
+                },
+                "maximum_reviews": 25
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 33,
+                  "tp": 26,
+                  "fp": 7,
+                  "fn": 7,
+                  "recall": 0.7878787878787878,
+                  "costs": {
+                    "1": 14,
+                    "5": 42,
+                    "10": 77,
+                    "20": 147
+                  }
+                },
+                "top_k": {
+                  "alerts": 100,
+                  "tp": 26,
+                  "fp": 74,
+                  "fn": 7,
+                  "recall": 0.7878787878787878,
+                  "costs": {
+                    "1": 81,
+                    "5": 109,
+                    "10": 144,
+                    "20": 214
+                  }
+                },
+                "maximum_reviews": 100
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 33,
+                  "tp": 26,
+                  "fp": 7,
+                  "fn": 7,
+                  "recall": 0.7878787878787878,
+                  "costs": {
+                    "1": 14,
+                    "5": 42,
+                    "10": 77,
+                    "20": 147
+                  }
+                },
+                "top_k": {
+                  "alerts": 250,
+                  "tp": 28,
+                  "fp": 222,
+                  "fn": 5,
+                  "recall": 0.8484848484848485,
+                  "costs": {
+                    "1": 227,
+                    "5": 247,
+                    "10": 272,
+                    "20": 322
+                  }
+                },
+                "maximum_reviews": 250
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "periods": {
+        "fit": {
+          "start": 0,
+          "stop_exclusive": 142403,
+          "start_time": 0.0,
+          "end_time_inclusive": 84691.0,
+          "rows": 142403,
+          "positives": 269
+        },
+        "development": {
+          "start": 142403,
+          "stop_exclusive": 170882,
+          "start_time": 84692.0,
+          "end_time_inclusive": 120395.0,
+          "rows": 28479,
+          "positives": 91
+        },
+        "calibration": {
+          "start": 170882,
+          "stop_exclusive": 199364,
+          "start_time": 120396.0,
+          "end_time_inclusive": 132928.0,
+          "rows": 28482,
+          "positives": 24
+        },
+        "threshold": {
+          "start": 199364,
+          "stop_exclusive": 227845,
+          "start_time": 132929.0,
+          "end_time_inclusive": 145247.0,
+          "rows": 28481,
+          "positives": 33
+        },
+        "test": {
+          "start": 227845,
+          "stop_exclusive": 284807,
+          "start_time": 145248.0,
+          "end_time_inclusive": 172792.0,
+          "rows": 56962,
+          "positives": 75
+        }
+      },
+      "models": {
+        "logistic": {
+          "selected": "balanced",
+          "development_ap": {
+            "None": 0.756562360685523,
+            "balanced": 0.8619461058816806
+          },
+          "diagnostics": {
+            "None": {
+              "development": {
+                "count": 28479,
+                "unique": 28380,
+                "near_zero": 1037,
+                "near_one": 18,
+                "quantiles": [
+                  1.1939168168672495e-12,
+                  2.179808725334124e-07,
+                  8.958773059404295e-05,
+                  0.017562375946890432,
+                  0.9999999711185148
+                ]
+              },
+              "fit_positives": 269,
+              "fit_negatives": 142134,
+              "weight_policy": null
+            },
+            "balanced": {
+              "development": {
+                "count": 28479,
+                "unique": 28340,
+                "near_zero": 1750,
+                "near_one": 92,
+                "quantiles": [
+                  3.875450372270671e-14,
+                  8.319161256583427e-09,
+                  0.0273312220923869,
+                  0.9498450974063329,
+                  1.0
+                ]
+              },
+              "fit_positives": 269,
+              "fit_negatives": 142134,
+              "weight_policy": null
+            }
+          },
+          "refit_positives": 360,
+          "refit_negatives": 170522,
+          "threshold": 0.9999492268342557,
+          "calibrated": false,
+          "validation_raw_cost": 64.0,
+          "validation_calibrated_cost": 64.0,
+          "test_scores": {
+            "count": 56962,
+            "unique": 56720,
+            "near_zero": 274,
+            "near_one": 45,
+            "quantiles": [
+              3.8248290822340263e-19,
+              1.6109863218132246e-05,
+              0.020321557318203693,
+              0.7444810521476878,
+              1.0
+            ]
+          },
+          "test": {
+            "average_precision": 0.7437148517235656,
+            "roc_auc": 0.9820986634321842,
+            "precision": 0.864406779661017,
+            "recall": 0.68,
+            "alerts": 59,
+            "cost": 248.0,
+            "confusion": [
+              [
+                56879,
+                8
+              ],
+              [
+                24,
+                51
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 8,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 59,
+              "tp": 51,
+              "fp": 8,
+              "fn": 24,
+              "recall": 0.68,
+              "costs": {
+                "1": 32,
+                "5": 128,
+                "10": 248,
+                "20": 488
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 33,
+                  "tp": 29,
+                  "fp": 4,
+                  "fn": 46,
+                  "recall": 0.38666666666666666,
+                  "costs": {
+                    "1": 50,
+                    "5": 234,
+                    "10": 464,
+                    "20": 924
+                  }
+                },
+                "top_k": {
+                  "alerts": 40,
+                  "tp": 31,
+                  "fp": 9,
+                  "fn": 44,
+                  "recall": 0.41333333333333333,
+                  "costs": {
+                    "1": 53,
+                    "5": 229,
+                    "10": 449,
+                    "20": 889
+                  }
+                },
+                "maximum_reviews": 40
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 59,
+                  "tp": 51,
+                  "fp": 8,
+                  "fn": 24,
+                  "recall": 0.68,
+                  "costs": {
+                    "1": 32,
+                    "5": 128,
+                    "10": 248,
+                    "20": 488
+                  }
+                },
+                "top_k": {
+                  "alerts": 160,
+                  "tp": 61,
+                  "fp": 99,
+                  "fn": 14,
+                  "recall": 0.8133333333333334,
+                  "costs": {
+                    "1": 113,
+                    "5": 169,
+                    "10": 239,
+                    "20": 379
+                  }
+                },
+                "maximum_reviews": 160
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 59,
+                  "tp": 51,
+                  "fp": 8,
+                  "fn": 24,
+                  "recall": 0.68,
+                  "costs": {
+                    "1": 32,
+                    "5": 128,
+                    "10": 248,
+                    "20": 488
+                  }
+                },
+                "top_k": {
+                  "alerts": 400,
+                  "tp": 64,
+                  "fp": 336,
+                  "fn": 11,
+                  "recall": 0.8533333333333334,
+                  "costs": {
+                    "1": 347,
+                    "5": 391,
+                    "10": 446,
+                    "20": 556
+                  }
+                },
+                "maximum_reviews": 400
+              }
+            }
+          }
+        },
+        "catboost": {
+          "selected": "depth_4_iter_250",
+          "development_ap": {
+            "depth_4_iter_250": 0.854112364103133,
+            "depth_5_iter_300": 0.8204767315869311
+          },
+          "diagnostics": {
+            "depth_4_iter_250": {
+              "development": {
+                "count": 28479,
+                "unique": 27053,
+                "near_zero": 4449,
+                "near_one": 0,
+                "quantiles": [
+                  1.8404553655435774e-09,
+                  8.067942462118808e-08,
+                  7.736082996336236e-06,
+                  0.0023688322249255773,
+                  0.9999917044420533
+                ]
+              },
+              "fit_positives": 269,
+              "fit_negatives": 142134,
+              "weight_policy": null
+            },
+            "depth_5_iter_300": {
+              "development": {
+                "count": 28479,
+                "unique": 27276,
+                "near_zero": 8304,
+                "near_one": 0,
+                "quantiles": [
+                  1.7508526287946524e-09,
+                  3.094842064028957e-08,
+                  3.1288197491237972e-06,
+                  0.0013116082915688835,
+                  0.9999926630091476
+                ]
+              },
+              "fit_positives": 269,
+              "fit_negatives": 142134,
+              "weight_policy": null
+            }
+          },
+          "refit_positives": 360,
+          "refit_negatives": 170522,
+          "threshold": 0.008928917406973198,
+          "calibrated": false,
+          "validation_raw_cost": 74.0,
+          "validation_calibrated_cost": 74.0,
+          "test_scores": {
+            "count": 56962,
+            "unique": 53408,
+            "near_zero": 22700,
+            "near_one": 0,
+            "quantiles": [
+              3.365232328581841e-11,
+              1.939635260019978e-08,
+              1.5485892813008393e-06,
+              0.00019815646948675205,
+              0.9997368858230574
+            ]
+          },
+          "test": {
+            "average_precision": 0.7287518658381573,
+            "roc_auc": 0.9642110382571296,
+            "precision": 0.5841584158415841,
+            "recall": 0.7866666666666666,
+            "alerts": 101,
+            "cost": 202.0,
+            "confusion": [
+              [
+                56845,
+                42
+              ],
+              [
+                16,
+                59
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 8,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 101,
+              "tp": 59,
+              "fp": 42,
+              "fn": 16,
+              "recall": 0.7866666666666666,
+              "costs": {
+                "1": 58,
+                "5": 122,
+                "10": 202,
+                "20": 362
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 40,
+                  "tp": 30,
+                  "fp": 10,
+                  "fn": 45,
+                  "recall": 0.4,
+                  "costs": {
+                    "1": 55,
+                    "5": 235,
+                    "10": 460,
+                    "20": 910
+                  }
+                },
+                "top_k": {
+                  "alerts": 40,
+                  "tp": 30,
+                  "fp": 10,
+                  "fn": 45,
+                  "recall": 0.4,
+                  "costs": {
+                    "1": 55,
+                    "5": 235,
+                    "10": 460,
+                    "20": 910
+                  }
+                },
+                "maximum_reviews": 40
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 101,
+                  "tp": 59,
+                  "fp": 42,
+                  "fn": 16,
+                  "recall": 0.7866666666666666,
+                  "costs": {
+                    "1": 58,
+                    "5": 122,
+                    "10": 202,
+                    "20": 362
+                  }
+                },
+                "top_k": {
+                  "alerts": 160,
+                  "tp": 60,
+                  "fp": 100,
+                  "fn": 15,
+                  "recall": 0.8,
+                  "costs": {
+                    "1": 115,
+                    "5": 175,
+                    "10": 250,
+                    "20": 400
+                  }
+                },
+                "maximum_reviews": 160
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 101,
+                  "tp": 59,
+                  "fp": 42,
+                  "fn": 16,
+                  "recall": 0.7866666666666666,
+                  "costs": {
+                    "1": 58,
+                    "5": 122,
+                    "10": 202,
+                    "20": 362
+                  }
+                },
+                "top_k": {
+                  "alerts": 400,
+                  "tp": 61,
+                  "fp": 339,
+                  "fn": 14,
+                  "recall": 0.8133333333333334,
+                  "costs": {
+                    "1": 353,
+                    "5": 409,
+                    "10": 479,
+                    "20": 619
+                  }
+                },
+                "maximum_reviews": 400
+              }
+            }
+          }
+        },
+        "lightgbm": {
+          "selected": "balanced",
+          "development_ap": {
+            "None": 0.18604510867381255,
+            "balanced": 0.7079641222139774
+          },
+          "diagnostics": {
+            "None": {
+              "development": {
+                "count": 28479,
+                "unique": 5,
+                "near_zero": 28446,
+                "near_one": 33,
+                "quantiles": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "fit_positives": 269,
+              "fit_negatives": 142134,
+              "weight_policy": null
+            },
+            "balanced": {
+              "development": {
+                "count": 28479,
+                "unique": 26870,
+                "near_zero": 11094,
+                "near_one": 5,
+                "quantiles": [
+                  1.72968909800664e-31,
+                  4.6204137684780546e-08,
+                  1.885170999139161e-06,
+                  0.003348412237264695,
+                  0.9999995086008137
+                ]
+              },
+              "fit_positives": 269,
+              "fit_negatives": 142134,
+              "weight_policy": "balanced",
+              "fit_balanced_class_weights": {
+                "positive": 264.68959107806694,
+                "negative": 0.5009462901205904
+              }
+            }
+          },
+          "refit_positives": 360,
+          "refit_negatives": 170522,
+          "threshold": 0.033032065571692096,
+          "calibrated": false,
+          "validation_raw_cost": 104.0,
+          "validation_calibrated_cost": 104.0,
+          "test_scores": {
+            "count": 56962,
+            "unique": 52816,
+            "near_zero": 18900,
+            "near_one": 0,
+            "quantiles": [
+              4.847447754825404e-32,
+              7.156963590285813e-08,
+              1.948922552005417e-06,
+              0.00029751806095954235,
+              0.9999747381685383
+            ]
+          },
+          "test": {
+            "average_precision": 0.778519948540818,
+            "roc_auc": 0.9756623950404604,
+            "precision": 0.7341772151898734,
+            "recall": 0.7733333333333333,
+            "alerts": 79,
+            "cost": 191.0,
+            "confusion": [
+              [
+                56866,
+                21
+              ],
+              [
+                17,
+                58
+              ]
+            ]
+          },
+          "review_budgets": {
+            "interval_seconds": 3600,
+            "intervals": 8,
+            "method": "offline rankings within elapsed-time buckets; stable row order resolves score ties",
+            "cost_assumption": "illustrative FN multiplier, FP=1",
+            "uncapped_threshold": {
+              "alerts": 79,
+              "tp": 58,
+              "fp": 21,
+              "fn": 17,
+              "recall": 0.7733333333333333,
+              "costs": {
+                "1": 38,
+                "5": 106,
+                "10": 191,
+                "20": 361
+              }
+            },
+            "budgets": {
+              "5": {
+                "threshold_capped": {
+                  "alerts": 38,
+                  "tp": 31,
+                  "fp": 7,
+                  "fn": 44,
+                  "recall": 0.41333333333333333,
+                  "costs": {
+                    "1": 51,
+                    "5": 227,
+                    "10": 447,
+                    "20": 887
+                  }
+                },
+                "top_k": {
+                  "alerts": 40,
+                  "tp": 31,
+                  "fp": 9,
+                  "fn": 44,
+                  "recall": 0.41333333333333333,
+                  "costs": {
+                    "1": 53,
+                    "5": 229,
+                    "10": 449,
+                    "20": 889
+                  }
+                },
+                "maximum_reviews": 40
+              },
+              "20": {
+                "threshold_capped": {
+                  "alerts": 79,
+                  "tp": 58,
+                  "fp": 21,
+                  "fn": 17,
+                  "recall": 0.7733333333333333,
+                  "costs": {
+                    "1": 38,
+                    "5": 106,
+                    "10": 191,
+                    "20": 361
+                  }
+                },
+                "top_k": {
+                  "alerts": 160,
+                  "tp": 61,
+                  "fp": 99,
+                  "fn": 14,
+                  "recall": 0.8133333333333334,
+                  "costs": {
+                    "1": 113,
+                    "5": 169,
+                    "10": 239,
+                    "20": 379
+                  }
+                },
+                "maximum_reviews": 160
+              },
+              "50": {
+                "threshold_capped": {
+                  "alerts": 79,
+                  "tp": 58,
+                  "fp": 21,
+                  "fn": 17,
+                  "recall": 0.7733333333333333,
+                  "costs": {
+                    "1": 38,
+                    "5": 106,
+                    "10": 191,
+                    "20": 361
+                  }
+                },
+                "top_k": {
+                  "alerts": 400,
+                  "tp": 64,
+                  "fp": 336,
+                  "fn": 11,
+                  "recall": 0.8533333333333334,
+                  "costs": {
+                    "1": 347,
+                    "5": 391,
+                    "10": 446,
+                    "20": 556
+                  }
+                },
+                "maximum_reviews": 400
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "retrospective_policy_comparison": {
+    "5": {
+      "1": {
+        "costs": {
+          "logistic:threshold_capped": 95,
+          "logistic:top_k": 103,
+          "catboost:threshold_capped": 94,
+          "catboost:top_k": 101,
+          "lightgbm:threshold_capped": 82,
+          "lightgbm:top_k": 93
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "5": {
+        "costs": {
+          "logistic:threshold_capped": 403,
+          "logistic:top_k": 403,
+          "catboost:threshold_capped": 390,
+          "catboost:top_k": 397,
+          "lightgbm:threshold_capped": 362,
+          "lightgbm:top_k": 373
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "10": {
+        "costs": {
+          "logistic:threshold_capped": 788,
+          "logistic:top_k": 778,
+          "catboost:threshold_capped": 760,
+          "catboost:top_k": 767,
+          "lightgbm:threshold_capped": 712,
+          "lightgbm:top_k": 723
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "20": {
+        "costs": {
+          "logistic:threshold_capped": 1558,
+          "logistic:top_k": 1528,
+          "catboost:threshold_capped": 1500,
+          "catboost:top_k": 1507,
+          "lightgbm:threshold_capped": 1412,
+          "lightgbm:top_k": 1423
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      }
+    },
+    "20": {
+      "1": {
+        "costs": {
+          "logistic:threshold_capped": 92,
+          "logistic:top_k": 264,
+          "catboost:threshold_capped": 109,
+          "catboost:top_k": 264,
+          "lightgbm:threshold_capped": 73,
+          "lightgbm:top_k": 262
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "5": {
+        "costs": {
+          "logistic:threshold_capped": 248,
+          "logistic:top_k": 376,
+          "catboost:threshold_capped": 229,
+          "catboost:top_k": 376,
+          "lightgbm:threshold_capped": 197,
+          "lightgbm:top_k": 370
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "10": {
+        "costs": {
+          "logistic:threshold_capped": 443,
+          "logistic:top_k": 516,
+          "catboost:threshold_capped": 379,
+          "catboost:top_k": 516,
+          "lightgbm:threshold_capped": 352,
+          "lightgbm:top_k": 505
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "20": {
+        "costs": {
+          "logistic:threshold_capped": 833,
+          "logistic:top_k": 796,
+          "catboost:threshold_capped": 679,
+          "catboost:top_k": 796,
+          "lightgbm:threshold_capped": 662,
+          "lightgbm:top_k": 775
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      }
+    },
+    "50": {
+      "1": {
+        "costs": {
+          "logistic:threshold_capped": 92,
+          "logistic:top_k": 764,
+          "catboost:threshold_capped": 110,
+          "catboost:top_k": 768,
+          "lightgbm:threshold_capped": 73,
+          "lightgbm:top_k": 762
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "5": {
+        "costs": {
+          "logistic:threshold_capped": 248,
+          "logistic:top_k": 856,
+          "catboost:threshold_capped": 230,
+          "catboost:top_k": 868,
+          "lightgbm:threshold_capped": 197,
+          "lightgbm:top_k": 850
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "10": {
+        "costs": {
+          "logistic:threshold_capped": 443,
+          "logistic:top_k": 971,
+          "catboost:threshold_capped": 380,
+          "catboost:top_k": 993,
+          "lightgbm:threshold_capped": 352,
+          "lightgbm:top_k": 960
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      },
+      "20": {
+        "costs": {
+          "logistic:threshold_capped": 833,
+          "logistic:top_k": 1201,
+          "catboost:threshold_capped": 680,
+          "catboost:top_k": 1243,
+          "lightgbm:threshold_capped": 662,
+          "lightgbm:top_k": 1180
+        },
+        "minimum": [
+          "lightgbm:threshold_capped"
+        ]
+      }
+    }
+  },
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "thread_configuration": {
+    "catboost": 2,
+    "lightgbm": 2
+  }
+}
