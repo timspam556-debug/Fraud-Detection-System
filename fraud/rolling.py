@@ -127,6 +127,9 @@ def run(path, families=None, budget_callback=None):
                 python=platform.python_version(),numpy=np.__version__,pandas=pandas.__version__,
                 sklearn=sklearn.__version__,false_negative_cost=10,false_positive_cost=1,
                 windows=[evaluate_window(df,parts,families,budget_callback) for parts in windows])
+    if budget_callback is not None:
+        from fraud.review_budget import compare_policy_costs
+        report["retrospective_policy_comparison"]=compare_policy_costs(report["windows"])
     return report
 
 
@@ -134,8 +137,10 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data",default="data/creditcard.csv")
     parser.add_argument("--output",type=Path,default=Path("results/rolling.json"))
+    parser.add_argument("--review-budgets",action="store_true",help="include offline review-capacity simulation")
     args=parser.parse_args()
-    report=run(args.data)
+    from fraud.review_budget import review_budgets
+    report=run(args.data,budget_callback=review_budgets if args.review_budgets else None)
     args.output.parent.mkdir(exist_ok=True,parents=True)
     args.output.write_text(json.dumps(report,indent=2)+"\n")
     print(args.output)

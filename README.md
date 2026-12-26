@@ -64,6 +64,8 @@ Selected on validation: balanced logistic regression. No-alert test cost: 750. D
 
 For a reconciliation of the historical reports, thresholds and illustrative decision costs, see [experiment provenance](docs/experiment-provenance.md).
 
+A separate [rolling-origin validation protocol and manual-review simulation](docs/retrospective-validation.md) compares retrospective windows without treating them as a fresh independent test.
+
 ## Tuned model and serving
 
 ```sh
